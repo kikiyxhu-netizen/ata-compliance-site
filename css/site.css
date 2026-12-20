@@ -17,7 +17,7 @@
   --max: 1120px;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-bottom: 5.75rem; }
 body {
   margin: 0; font-family: var(--font); color: var(--text); background: var(--bg);
   line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased;
@@ -252,7 +252,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid #A8B8E0; border-c
 .related { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); }
 
 .site-footer {
-  background: var(--eu-blue-deep); color: rgba(255,255,255,.84); padding: 2.5rem 0 1.5rem; margin-top: 2rem;
+  background: var(--eu-blue-deep); color: rgba(255,255,255,.84); padding: 2.5rem 0 5.25rem; margin-top: 2rem;
 }
 .site-footer a { color: #fff; }
 .footer-grid { display: grid; gap: 1.5rem; grid-template-columns: 1.4fr 1fr 1fr; margin-bottom: 1.75rem; }
@@ -283,6 +283,58 @@ input:focus, select:focus, textarea:focus { outline: 2px solid #A8B8E0; border-c
   .nav .btn { margin-top: .35rem; width: 100%; }
   .form-grid { grid-template-columns: 1fr; }
   .hero { padding: 2rem 0 1.75rem; }
+}
+
+/* Floating WhatsApp contact button */
+.whatsapp-float {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right, 0px));
+  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25D366;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .22);
+  text-decoration: none;
+}
+.whatsapp-float:hover,
+.whatsapp-float:focus {
+  background: #1ebe57;
+  color: #ffffff;
+}
+.whatsapp-float:focus-visible {
+  outline: 3px solid #002266;
+  outline-offset: 3px;
+}
+.whatsapp-float svg {
+  width: 30px;
+  height: 30px;
+  max-width: none;
+  fill: currentColor;
+}
+@media (max-width: 480px) {
+  .whatsapp-float {
+    width: 52px;
+    height: 52px;
+    right: max(.85rem, env(safe-area-inset-right, 0px));
+    bottom: max(.85rem, env(safe-area-inset-bottom, 0px));
+  }
+  .whatsapp-float svg { width: 28px; height: 28px; }
+}
+
+/* Keep page content clear of the floating button on narrower screens */
+@media (max-width: 1100px) {
+  main .container,
+  .site-footer .container {
+    width: calc(100% - 1rem - 4.85rem);
+    margin-left: 1rem;
+    margin-right: 4.85rem;
+  }
 }
 
 /* honeypot: hidden from people, visible to simple bots */
