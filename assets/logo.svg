@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-label="EU UFI PCN">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-label="ATA Testing">
   <rect width="40" height="40" rx="9" fill="#003399"/>
-  <text x="20" y="13.2" text-anchor="middle" fill="#FFCC00" font-family="Arial, Helvetica, sans-serif" font-size="7.2" font-weight="700">EU</text>
-  <text x="20" y="22.6" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="7.2" font-weight="700">UFI</text>
-  <text x="20" y="32" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="7.2" font-weight="700">PCN</text>
+  <text x="20" y="18.5" text-anchor="middle" fill="#FFCC00" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="0.3">ATA</text>
+  <text x="20" y="29.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="7.2" font-weight="700">Testing</text>
 </svg>
