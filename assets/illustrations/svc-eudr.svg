@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" role="img" aria-label="EUDR due diligence illustration">
+  <defs><linearGradient id="e" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16A34A"/><stop offset="100%" stop-color="#166534"/></linearGradient></defs>
+  <rect width="480" height="280" rx="24" fill="#F0FDF4"/>
+  <path d="M80 210c40-10 60-70 70-120c30 40 40 90 55 120c25-50 55-90 95-110c-10 50 5 90 20 110h-240z" fill="url(#e)"/>
+  <circle cx="150" cy="90" r="18" fill="#86EFAC"/>
+  <circle cx="220" cy="70" r="12" fill="#4ADE80"/>
+  <rect x="300" y="60" width="120" height="150" rx="12" fill="#fff" stroke="#86EFAC"/>
+  <rect x="320" y="85" width="80" height="8" rx="4" fill="#BBF7D0"/>
+  <rect x="320" y="105" width="64" height="8" rx="4" fill="#BBF7D0"/>
+  <rect x="320" y="125" width="80" height="8" rx="4" fill="#BBF7D0"/>
+  <rect x="320" y="155" width="50" height="28" rx="8" fill="#166534"/>
+</svg>
