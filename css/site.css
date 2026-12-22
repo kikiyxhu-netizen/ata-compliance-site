@@ -848,3 +848,15 @@ main.v3 .rf-title { color: var(--v3-ink); }
 .guide-article .callout{background:#fff;border:1px solid var(--border);border-left:4px solid var(--eu-blue);border-radius:0 10px 10px 0;padding:.85rem 1rem;margin:1rem 0;font-size:.92rem}
 .guide-article .sources{font-size:.85rem;color:var(--muted)}
 .guide-article .sources a{overflow-wrap:anywhere}
+
+/* v7: keep guide tables readable on small screens (scroll sideways instead of squeezing columns) */
+@media (max-width: 720px) {
+  .guide-article .rf-overview table { min-width: 560px; }
+  .guide-article .rf-overview th,
+  .guide-article .rf-overview td { overflow-wrap: normal; word-break: normal; }
+  .guide-article .rf-overview th { white-space: normal; }
+  /* v8: same treatment for new guide tables that use a plain .table-wrap */
+  .guide-article .table-wrap table { min-width: 560px; }
+  .guide-article .table-wrap th,
+  .guide-article .table-wrap td { overflow-wrap: normal; word-break: normal; }
+}

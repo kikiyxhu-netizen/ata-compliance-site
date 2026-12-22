@@ -1,0 +1,62 @@
+# ATA Testing
+
+> ATA Testing is an independent product compliance service that helps brands, importers and manufacturers prepare products for EU and US rules: CE marking, FCC equipment authorization, UFI and poison centre notification (PCN), FDA laser product reports, FDA food facility registration, auto parts DOT/NHTSA support, battery QR codes and battery passport, and EUDR due diligence.
+
+ATA Testing prepares documents, checks which rules apply, and supports submissions. It is not a notified body, not an FCC-recognized TCB, and not affiliated with the European Chemicals Agency, the European Commission, the U.S. FDA, FCC or NHTSA. It does not issue CE certificates or FCC grants. Prices are quoted in EUR. Quotes: https://ata-compliance.com/contact/
+
+## Services
+
+- [CE Marking Services](https://ata-compliance.com/ce-marking/): conformity routes, technical documentation and the EU declaration of conformity.
+- [FCC Certification & Equipment Authorization](https://ata-compliance.com/fcc-equipment-authorization/): Certification (TCB) and Supplier's Declaration of Conformity (SDoC) routes.
+- [UFI & Poison Centre Notification (PCN) Services](https://ata-compliance.com/ufi-pcn/): UFI generation, EuPCS, IUCLID dossier and submission support.
+- [UFI & PCN Pricing](https://ata-compliance.com/ufi-pcn/pricing/): starting prices by formulation complexity, in EUR.
+- [FDA Laser Product Report & Accession Number](https://ata-compliance.com/laser-fda-product-report/): laser product reports to FDA/CDRH.
+- [FDA Food Facility Registration](https://ata-compliance.com/food-fda-facility-registration/): registration, foreign facilities, U.S. agent, biennial renewal.
+- [Auto Parts DOT & NHTSA Manufacturer Support](https://ata-compliance.com/auto-parts-dot/): manufacturer registration and FMVSS self-certification support.
+- [Battery QR Code & Battery Passport Services](https://ata-compliance.com/battery-qr-code-battery-passport/): EU Battery Regulation labelling and passport preparation.
+- [EUDR Due Diligence Support](https://ata-compliance.com/eudr-due-diligence/): due diligence statement preparation support.
+
+## Guides
+
+- [Guides & Resources](https://ata-compliance.com/resources/): index of all guides.
+- [CE Marking Process](https://ata-compliance.com/ce-marking/guide/ce-marking-process/)
+- [CE Self-Declaration vs Notified Body](https://ata-compliance.com/ce-marking/guide/self-declaration-vs-notified-body/)
+- [CE marking technical documentation checklist](https://ata-compliance.com/ce-marking/guide/technical-documentation-checklist/)
+- [CE marking: common mistakes and how to avoid them](https://ata-compliance.com/ce-marking/guide/ce-marking-common-mistakes/)
+- [FCC Certification vs SDoC](https://ata-compliance.com/fcc-equipment-authorization/guide/certification-vs-sdoc/)
+- [What Is an FCC ID?](https://ata-compliance.com/fcc-equipment-authorization/guide/what-is-an-fcc-id/)
+- [Which devices need FCC authorization?](https://ata-compliance.com/fcc-equipment-authorization/guide/which-devices-need-fcc-authorization/)
+- [FCC ID labeling requirements](https://ata-compliance.com/fcc-equipment-authorization/guide/fcc-id-labeling-requirements/)
+- [What does FCC authorization cost depend on?](https://ata-compliance.com/fcc-equipment-authorization/guide/fcc-authorization-cost-factors/)
+- [FDA Food Facility Registration for Foreign Facilities & U.S. Agent](https://ata-compliance.com/food-fda-facility-registration/guide/foreign-facilities-and-us-agent/)
+- [FDA Food Facility Registration Biennial Renewal](https://ata-compliance.com/food-fda-facility-registration/guide/biennial-renewal/)
+- [FDA laser classes explained](https://ata-compliance.com/laser-fda-product-report/guide/laser-classes/)
+- [FDA laser product annual report](https://ata-compliance.com/laser-fda-product-report/guide/annual-report/)
+- [Form FDA 2877: import declaration for laser products](https://ata-compliance.com/laser-fda-product-report/guide/import-declaration-fda-2877/)
+- [NHTSA manufacturer registration for auto parts makers](https://ata-compliance.com/auto-parts-dot/guide/nhtsa-manufacturer-registration-auto-parts/)
+- [FMVSS self-certification for auto parts](https://ata-compliance.com/auto-parts-dot/guide/fmvss-self-certification-auto-parts/)
+- [Battery QR Code and Battery Passport from 2027](https://ata-compliance.com/battery-qr-code-battery-passport/guide/qr-code-and-battery-passport-2027/)
+- [EUDR Due Diligence Checklist](https://ata-compliance.com/eudr-due-diligence/guide/due-diligence-checklist/)
+- [What Is a UFI?](https://ata-compliance.com/ufi-pcn/guide/what-is-a-ufi/)
+- [Who Must Submit a PCN?](https://ata-compliance.com/ufi-pcn/guide/who-must-notify/)
+- [Which Mixtures Need a PCN?](https://ata-compliance.com/ufi-pcn/guide/which-mixtures-need-pcn/)
+- [When Do You Need a New UFI?](https://ata-compliance.com/ufi-pcn/guide/when-do-you-need-a-new-ufi/)
+- [UFI on the Label](https://ata-compliance.com/ufi-pcn/guide/ufi-on-the-label/)
+- [Mixture in Mixture (MiM)](https://ata-compliance.com/ufi-pcn/guide/mixture-in-mixture/)
+- [Group Submission for Fragrance Variants](https://ata-compliance.com/ufi-pcn/guide/group-submission-fragrance-variants/)
+- [When Must a PCN Be Updated?](https://ata-compliance.com/ufi-pcn/guide/pcn-updates/)
+- [Member State Fees for PCN](https://ata-compliance.com/ufi-pcn/guide/member-state-fees/)
+- [1 January 2027: New PCN Duties for EU Distributors and Rebranders](https://ata-compliance.com/resources/2027-pcn-duties-eu-distributors-rebranders-relabellers/)
+- [PCN Updates From 2027: Other Changes Relevant for Emergency Health Response](https://ata-compliance.com/resources/2027-pcn-update-other-changes-emergency-health-response/)
+
+## Industry pages (UFI & PCN)
+
+- [Scented Candles & Home Fragrance](https://ata-compliance.com/industries/scented-candles-home-fragrance-pcn/)
+- [Reed Diffusers, Room Sprays & Fragrance Oils](https://ata-compliance.com/industries/reed-diffusers-pcn/)
+- [Adhesives, Glues and Sealants](https://ata-compliance.com/industries/adhesives-sealants-pcn/)
+- [Cleaning Products and Detergents](https://ata-compliance.com/industries/cleaning-products-pcn/)
+
+## About
+
+- [About ATA Testing](https://ata-compliance.com/about/)
+- [Contact / Request a quote](https://ata-compliance.com/contact/)
