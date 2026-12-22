@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What Is an FCC ID? | ATA Testing</title>
-<meta name="description" content="What an FCC ID is, when devices receive one, and how it relates to FCC Certification versus SDoC.">
+<meta name="description" content="What an FCC ID is, how the grantee code and product code fit together, when a device gets one, and how to look up a certified device in the FCC database.">
 <link rel="stylesheet" href="../../../css/site.css">
 <link rel="icon" href="../../../assets/logo.svg" type="image/svg+xml">
 <link rel="canonical" href="https://ata-compliance.com/fcc-equipment-authorization/guide/what-is-an-fcc-id/">
@@ -13,7 +13,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ATA Testing">
 <meta property="og:title" content="What Is an FCC ID? | ATA Testing">
-<meta property="og:description" content="What an FCC ID is, when devices receive one, and how it relates to FCC Certification versus SDoC.">
+<meta property="og:description" content="What an FCC ID is, how the grantee code and product code fit together, when a device gets one, and how to look up a certified device in the FCC database.">
+<meta property="og:image" content="https://ata-compliance.com/assets/photos/hero.webp">
+<meta property="og:image:width" content="1140">
+<meta property="og:image:height" content="855">
+<meta property="og:image:alt" content="ATA Testing – product compliance for EU and US markets">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -45,17 +50,19 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "What is an FCC ID?",
-  "description": "What an FCC ID is, when devices receive one, and how it relates to FCC Certification versus SDoC.",
+  "description": "What an FCC ID is, how the grantee code and product code fit together, when a device gets one, and how to look up a certified device in the FCC database.",
   "author": {
     "@type": "Organization",
-    "name": "ATA Testing"
+    "name": "ATA Testing",
+    "url": "https://ata-compliance.com/about/"
   },
   "publisher": {
-    "@type": "Organization",
-    "name": "ATA Testing",
-    "url": "https://ata-compliance.com/"
+    "@id": "https://ata-compliance.com/#organization"
   },
-  "mainEntityOfPage": "https://ata-compliance.com/fcc-equipment-authorization/guide/what-is-an-fcc-id/"
+  "mainEntityOfPage": "https://ata-compliance.com/fcc-equipment-authorization/guide/what-is-an-fcc-id/",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "inLanguage": "en"
 }
 </script>
 </head>
@@ -90,7 +97,7 @@
   </div>
 </header>
 <div class="accent-bar" aria-hidden="true"></div>
-<main class="rf v3 guide-article">
+<main class="rf v3 guide-article svc-accent-fcc">
   <section class="hero rf-hero">
     <div class="container rf-wrap">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -98,39 +105,105 @@
       </nav>
       <p><span class="pill mkt mkt-both">Guide</span></p>
       <h1>What is an FCC ID?</h1>
-      <p class="g-lead">An FCC ID identifies certified RF equipment in the FCC’s public equipment authorization database.</p>
+      <div class="answer-box"><p><strong>Short answer:</strong> An FCC ID is the unique identifier of radio frequency equipment authorized under the FCC <strong>Certification</strong> procedure. It has two parts: a <strong>grantee code</strong> assigned by the FCC to the applicant, and a <strong>product code</strong> chosen by the grantee. Devices authorized only under the Supplier&rsquo;s Declaration of Conformity (SDoC) do not get an FCC ID.</p></div>
+      <p class="g-reviewed small muted">Last reviewed: <time datetime="2026-12-23">23 December 2026</time> · General guidance, not legal advice.</p>
       <ul class="g-toc">
-        <li><a href="#when-you-get-an-fcc-id">When you get an FCC ID</a></li>
-        <li><a href="#what-it-is-used-for">What it is used for</a></li>
-        <li><a href="#related-reading">Related reading</a></li>
+        <li><a href="#who">Who it applies to</a></li><li><a href="#parts">How an FCC ID is built</a></li><li><a href="#steps">How a device gets an FCC ID</a></li><li><a href="#label">Labelling</a></li><li><a href="#checklist">Checklist</a></li><li><a href="#mistakes">Common mistakes</a></li>
       </ul>
     </div>
   </section>
+
   <section class="section">
     <div class="container rf-wrap">
-      <h2 class="rf-title" id="when-you-get-an-fcc-id">When you get an FCC ID</h2>
-      <p>An FCC ID is associated with the Certification procedure. Devices authorized only under SDoC do not receive an FCC ID.</p>
+      <h2 class="rf-title" id="who">Who it applies to</h2>
+      <div class="scan-routes">
+        <div class="scan-route"><span class="tag">Has an FCC ID</span><h3>Certification</h3><ul><li>Intentional radiators (transmitters), unless a rule says otherwise</li><li>Examples: phones, Wi-Fi and Bluetooth devices, remote-control transmitters</li><li>Grant issued by an FCC-recognized TCB; listed in the FCC database</li></ul></div>
+        <div class="scan-route"><span class="tag">No FCC ID</span><h3>SDoC only</h3><ul><li>Unintentional radiators (digital circuitry)</li><li>Examples: computer peripherals, switching power supplies, LED light bulbs</li><li>Not filed with the FCC, so not in the FCC database</li></ul></div>
+      </div>
+      <p class="note-src">Many products combine both, for example a laptop with Wi-Fi: the transmitter part needs Certification and therefore an FCC ID. A product that could use SDoC may optionally use Certification instead. See <a href="../certification-vs-sdoc/">Certification vs SDoC</a>.</p>
     </div>
   </section>
   <section class="section rf-alt">
     <div class="container rf-wrap">
-      <h2 class="rf-title" id="what-it-is-used-for">What it is used for</h2>
-      <p>The ID lets authorities, retailers and buyers look up the certified equipment record. Labels and user information must follow the applicable FCC labelling rules for your authorization path.</p>
+      <h2 class="rf-title" id="parts">How an FCC ID is built</h2>
+      <div class="table-wrap rf-overview"><table>
+        <thead><tr><th>Part</th><th>Who assigns it</th><th>Format</th></tr></thead>
+        <tbody>
+        <tr><th>Grantee code</th><td>The FCC, permanently to one grantee</td><td>3 characters if it starts with a letter (A&ndash;Z); 5 characters if it starts with a digit (2&ndash;9). Does not use the digits 1 or 0.</td></tr>
+        <tr><th>Product code</th><td>The grantee, one per product</td><td>Up to 14 letters, digits and hyphens; must not repeat a code already used with the same grantee code.</td></tr>
+      </tbody></table></div>
+      <p class="small muted">Example patterns shown by the FCC: &ldquo;AAO&rdquo; as a grantee code, or an FCC ID such as B4Z-34009-PIR. These are format examples only.</p>
     </div>
   </section>
   <section class="section">
     <div class="container rf-wrap">
-      <h2 class="rf-title" id="related-reading">Related reading</h2>
-      <p>Compare paths in <a href="../certification-vs-sdoc/">Certification vs SDoC</a>, or ask for help on our <a href="../../">FCC certification</a> service page.</p>
+      <h2 class="rf-title" id="steps">How a device gets an FCC ID</h2>
+      <ol class="rf-steps scan-steps">
+        <li><h3>Confirm the route</h3><p>Check which FCC rule parts apply and whether the device needs Certification.</p></li>
+        <li><h3>Get a grantee code</h3><p>A new applicant obtains a grantee code from the FCC; existing grantees reuse theirs.</p></li>
+        <li><h3>Assign a product code</h3><p>The grantee picks a product code that it has not used before.</p></li>
+        <li><h3>Test and apply</h3><p>Testing is done by an FCC-recognized accredited laboratory; the application goes to a TCB.</p></li>
+        <li><h3>Grant and label</h3><p>The TCB issues the grant, which lists the validated FCC ID. Only then may the FCC ID be used on equipment to be marketed.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section class="section rf-alt">
+    <div class="container rf-wrap">
+      <h2 class="rf-title" id="label">Labelling</h2>
+      <div class="table-wrap rf-overview"><table><tbody>
+        <tr><th>Format</th><td>The identifier is preceded by &ldquo;FCC ID&rdquo; in capitals on a single line, in type large enough to be legible without magnification.</td></tr>
+        <tr><th>Placement</th><td>The label is permanently affixed to the equipment and readily visible to the purchaser at the time of purchase.</td></tr>
+        <tr><th>E-label</th><td>The information may be shown electronically where the rules allow, for example on a device with a built-in display.</td></tr>
+        <tr><th>Very small devices</th><td>If a device is too small to label legibly and has no display, the FCC ID goes in the user manual and on the packaging or a removable label.</td></tr>
+      </tbody></table></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container rf-wrap">
+      <h2 class="rf-title" id="checklist">Checklist before you list or ship</h2>
+      <ul class="scan-check">
+        <li>Which radio functions the product has (transmitter, receiver, digital circuitry)</li>
+        <li>Whether the product needs Certification, SDoC or both</li>
+        <li>Grantee code of the applicant, or a plan to obtain one</li>
+        <li>Grant of certification and the validated FCC ID</li>
+        <li>Label artwork showing &ldquo;FCC ID&rdquo; and the identifier</li>
+        <li>User manual statements required for the rule part</li>
+      </ul>
+    </div>
+  </section>
+  <section class="section rf-alt">
+    <div class="container rf-wrap">
+      <h2 class="rf-title" id="mistakes">Common mistakes</h2>
+      <ul class="scan-mistakes">
+        <li><strong>Printing an FCC ID before the grant</strong> &mdash; an FCC ID may not be used on equipment to be marketed unless it has been validated by a grant.</li>
+        <li><strong>Expecting an FCC ID for SDoC-only products</strong> &mdash; SDoC equipment is not listed in the FCC database and has no FCC ID.</li>
+        <li><strong>Reusing another company&rsquo;s FCC ID</strong> &mdash; the identifier belongs to the grantee and may not be placed on equipment without the grantee&rsquo;s authorization.</li>
+        <li><strong>Confusing the FCC ID with the Part 68 registration number</strong> &mdash; they are different identifiers.</li>
+      </ul>
+      <div class="callout">ATA Testing is not a TCB and does not issue FCC grants. We help identify the route, prepare documentation and coordinate testing. See our <a href="../../">FCC certification</a> service.</div>
+    </div>
+  </section>
+  <section class="section rf-alt">
+    <div class="container rf-wrap">
+      <h2 class="rf-title">Related reading</h2>
+      <ul class="guide-chips">
+        <li><a href="../fcc-id-labeling-requirements/">FCC ID labeling requirements</a></li>
+        <li><a href="../which-devices-need-fcc-authorization/">Which devices need FCC authorization?</a></li>
+        <li><a href="../../../resources/">All guides</a></li>
+      </ul>
     </div>
   </section>
   <section class="section">
     <div class="container rf-wrap">
       <h2 class="rf-title">Sources</h2>
       <ul class="sources">
-        <li><a href="https://www.fcc.gov/general/equipment-authorization-procedures" rel="noopener" target="_blank">FCC — Equipment Authorization Procedures</a></li>
+        <li><a href="https://www.fcc.gov/general/equipment-authorization-procedures" rel="noopener" target="_blank">FCC &mdash; Equipment Authorization Procedures</a></li>
+        <li><a href="https://www.fcc.gov/oet/ea/granteecode" rel="noopener" target="_blank">FCC &mdash; Equipment Authorization: Grantee Code</a></li>
+        <li><a href="https://www.fcc.gov/oet/ea/fccid" rel="noopener" target="_blank">FCC &mdash; FCC ID Search</a></li>
+        <li><a href="https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-2/subpart-J/section-2.925" rel="noopener" target="_blank">eCFR &mdash; 47 CFR 2.925 Identification of equipment</a></li>
+        <li><a href="https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-2/subpart-J/section-2.926" rel="noopener" target="_blank">eCFR &mdash; 47 CFR 2.926 FCC identifier</a></li>
       </ul>
-      <p style="margin-top:1.25rem"><a class="btn btn-primary" href="../../">FCC certification →</a></p>
+      <p style="margin-top:1.25rem"><a class="btn btn-primary" href="../../">FCC certification →</a> <a class="btn btn-ghost" href="../../../contact/index.html">Request a quote</a></p>
     </div>
   </section>
 </main>
@@ -159,7 +232,7 @@
     <div>
       <h3>Guides</h3>
       <ul>
-        <li><a href="../../../resources/">What is a UFI?</a></li>
+        <li><a href="../../../ufi-pcn/guide/what-is-a-ufi/">What is a UFI?</a></li>
         <li><a href="../../../ufi-pcn/guide/who-must-notify/index.html">Who must notify?</a></li>
         <li><a href="../../../ufi-pcn/guide/which-mixtures-need-pcn/index.html">Which mixtures need a PCN?</a></li>
         <li><a href="../../../about/index.html">About</a></li>

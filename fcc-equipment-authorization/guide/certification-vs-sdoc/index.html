@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FCC Certification vs SDoC | ATA Testing</title>
-<meta name="description" content="FCC Certification versus Supplier’s Declaration of Conformity (SDoC): who is involved, when an FCC ID is issued, and what a U.S. responsible party means.">
+<meta name="description" content="FCC Certification versus Supplier's Declaration of Conformity (SDoC): which devices use each route, who is responsible, the U.S. responsible party and the paperwork.">
 <link rel="stylesheet" href="../../../css/site.css">
 <link rel="icon" href="../../../assets/logo.svg" type="image/svg+xml">
 <link rel="canonical" href="https://ata-compliance.com/fcc-equipment-authorization/guide/certification-vs-sdoc/">
@@ -13,7 +13,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ATA Testing">
 <meta property="og:title" content="FCC Certification vs SDoC | ATA Testing">
-<meta property="og:description" content="FCC Certification versus Supplier’s Declaration of Conformity (SDoC): who is involved, when an FCC ID is issued, and what a U.S. responsible party means.">
+<meta property="og:description" content="FCC Certification versus Supplier's Declaration of Conformity (SDoC): which devices use each route, who is responsible, the U.S. responsible party and the paperwork.">
+<meta property="og:image" content="https://ata-compliance.com/assets/photos/hero.webp">
+<meta property="og:image:width" content="1140">
+<meta property="og:image:height" content="855">
+<meta property="og:image:alt" content="ATA Testing – product compliance for EU and US markets">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -45,17 +50,19 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "FCC Certification vs SDoC",
-  "description": "FCC Certification versus Supplier’s Declaration of Conformity (SDoC): who is involved, when an FCC ID is issued, and what a U.S. responsible party means.",
+  "description": "FCC Certification versus Supplier's Declaration of Conformity (SDoC): which devices use each route, who is responsible, the U.S. responsible party and the paperwork.",
   "author": {
     "@type": "Organization",
-    "name": "ATA Testing"
+    "name": "ATA Testing",
+    "url": "https://ata-compliance.com/about/"
   },
   "publisher": {
-    "@type": "Organization",
-    "name": "ATA Testing",
-    "url": "https://ata-compliance.com/"
+    "@id": "https://ata-compliance.com/#organization"
   },
-  "mainEntityOfPage": "https://ata-compliance.com/fcc-equipment-authorization/guide/certification-vs-sdoc/"
+  "mainEntityOfPage": "https://ata-compliance.com/fcc-equipment-authorization/guide/certification-vs-sdoc/",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "inLanguage": "en"
 }
 </script>
 </head>
@@ -90,7 +97,7 @@
   </div>
 </header>
 <div class="accent-bar" aria-hidden="true"></div>
-<main class="rf v3 guide-article">
+<main class="rf v3 guide-article svc-accent-fcc">
   <section class="hero rf-hero">
     <div class="container rf-wrap">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -98,46 +105,92 @@
       </nav>
       <p><span class="pill mkt mkt-both">Guide</span></p>
       <h1>FCC Certification vs SDoC</h1>
-      <p class="g-lead">Most RF devices sold in the United States follow Certification or SDoC under FCC equipment authorization rules.</p>
+      <div class="answer-box"><p><strong>Short answer:</strong> <strong>Certification</strong> is an equipment authorization issued by an FCC-recognized Telecommunication Certification Body (TCB) and gives the device an FCC ID. <strong>SDoC</strong> (Supplier&rsquo;s Declaration of Conformity) relies on a responsible party located in the United States, needs no application to the FCC or a TCB, and gives no FCC ID. Which route applies depends on the FCC rule parts for the device&rsquo;s radio frequency functions.</p></div>
+      <p class="g-reviewed small muted">Last reviewed: <time datetime="2026-12-23">23 December 2026</time> · General guidance, not legal advice.</p>
       <ul class="g-toc">
-        <li><a href="#certification">Certification</a></li>
-        <li><a href="#sdoc">SDoC</a></li>
-        <li><a href="#optional-certification">Optional Certification</a></li>
-        <li><a href="#our-role">Our role</a></li>
+        <li><a href="#compare">Side-by-side</a></li><li><a href="#which">Which route applies</a></li><li><a href="#steps">Steps for each route</a></li><li><a href="#checklist">Checklist</a></li><li><a href="#mistakes">Common mistakes</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container rf-wrap">
+      <h2 class="rf-title" id="compare">Certification and SDoC side by side</h2>
+      <div class="table-wrap rf-overview"><table>
+        <thead><tr><th></th><th>Certification (47 CFR 2.907)</th><th>SDoC (47 CFR 2.906)</th></tr></thead>
+        <tbody>
+        <tr><th>Who authorizes</th><td>An FCC-recognized TCB, based on the documentation and test data submitted</td><td>The responsible party ensures compliance; no application is filed</td></tr>
+        <tr><th>Testing</th><td>FCC-recognized accredited testing laboratory</td><td>Test report and compliance information must be available on request by the FCC</td></tr>
+        <tr><th>FCC ID</th><td>Yes, listed on the grant</td><td>No</td></tr>
+        <tr><th>FCC database</th><td>Listed</td><td>Not listed</td></tr>
+        <tr><th>U.S. responsible party</th><td>The grantee is responsible for compliance</td><td>Required, and must be located in the United States</td></tr>
+        <tr><th>Typical paperwork</th><td>Application, test reports, exhibits, label</td><td>Test report and a compliance information statement supplied with the product</td></tr>
+      </tbody></table></div>
+    </div>
+  </section>
+  <section class="section rf-alt">
+    <div class="container rf-wrap">
+      <h2 class="rf-title" id="which">Which route applies?</h2>
+      <div class="scan-routes">
+        <div class="scan-route"><span class="tag">Certification</span><h3>Transmitters</h3><p>Except where a rule says otherwise, an intentional radiator (transmitter) is approved by Certification. Examples: remote-control transmitters, and the radio part of phones, Wi-Fi equipment and tablets.</p></div>
+        <div class="scan-route"><span class="tag">SDoC</span><h3>Digital circuitry</h3><p>Unintentional radiators are approved by SDoC, or may optionally use Certification. Examples: computer peripherals, microwave ovens, switching power supplies, LED light bulbs and radio receivers.</p></div>
+      </div>
+      <p class="note-src">Composite devices, such as a laptop with wireless functions, need Certification for the transmitter and SDoC for the digital circuitry.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container rf-wrap">
+      <h2 class="rf-title" id="steps">Steps for each route</h2>
+      <div class="scan-routes">
+        <div class="scan-route"><span class="tag">Certification</span><h3>Through a TCB</h3><ul><li>Identify the applicable rule parts</li><li>Obtain or confirm the grantee code</li><li>Test at an FCC-recognized accredited lab</li><li>TCB reviews the application and issues the grant</li><li>Label the device with its FCC ID</li></ul></div>
+        <div class="scan-route"><span class="tag">SDoC</span><h3>By the responsible party</h3><ul><li>Identify the applicable rule parts</li><li>Test against the technical standards</li><li>Name a responsible party located in the U.S.</li><li>Prepare the compliance information statement</li><li>Supply it with the product (manual or separate sheet)</li></ul></div>
+      </div>
+    </div>
+  </section>
+  <section class="section rf-alt">
+    <div class="container rf-wrap">
+      <h2 class="rf-title" id="checklist">Checklist</h2>
+      <ul class="scan-check">
+        <li>Product description, model numbers and radio functions</li>
+        <li>Block diagram, schematics and user manual</li>
+        <li>Existing test reports or module grants</li>
+        <li>Label and packaging artwork</li>
+        <li>For SDoC: details of the U.S. responsible party</li>
+        <li>For Certification: grantee details and FCC ID label plan</li>
       </ul>
     </div>
   </section>
   <section class="section">
     <div class="container rf-wrap">
-      <h2 class="rf-title" id="certification">Certification</h2>
-      <p>Certification is an equipment authorization issued by an FCC-recognized Telecommunication Certification Body (TCB) based on evaluation of supporting documentation and test data. Testing is performed by an FCC-recognized accredited laboratory. Certified equipment is listed in the Commission’s public database.</p>
+      <h2 class="rf-title" id="mistakes">Common mistakes</h2>
+      <ul class="scan-mistakes">
+        <li><strong>Using SDoC for a transmitter</strong> &mdash; transmitters generally need Certification.</li>
+        <li><strong>No U.S. responsible party for SDoC</strong> &mdash; the responsible party must be located in the United States, for example the importer.</li>
+        <li><strong>Missing compliance information statement</strong> &mdash; for SDoC it must be supplied with the product.</li>
+        <li><strong>Throwing away test reports after SDoC</strong> &mdash; they must be provided if the FCC asks.</li>
+      </ul>
+      <div class="callout">We are not a TCB and we do not issue FCC grants. See <a href="../../">FCC certification &amp; equipment authorization</a> for how we help prepare and coordinate, and <a href="../what-is-an-fcc-id/">What is an FCC ID?</a>.</div>
     </div>
   </section>
   <section class="section rf-alt">
     <div class="container rf-wrap">
-      <h2 class="rf-title" id="sdoc">SDoC</h2>
-      <p>Supplier’s Declaration of Conformity requires the responsible party to ensure the equipment complies with the applicable technical standards. The responsible party must be located in the United States. An equipment authorization application is not filed with the Commission for SDoC.</p>
-    </div>
-  </section>
-  <section class="section">
-    <div class="container rf-wrap">
-      <h2 class="rf-title" id="optional-certification">Optional Certification</h2>
-      <p>Equipment that may use SDoC can optionally use the Certification procedure instead.</p>
-    </div>
-  </section>
-  <section class="section rf-alt">
-    <div class="container rf-wrap">
-      <h2 class="rf-title" id="our-role">Our role</h2>
-      <div class="callout">We are not a TCB and we do not issue FCC Grants. See <a href="../../">FCC certification &amp; equipment authorization</a> for how we help prepare and coordinate.</div>
+      <h2 class="rf-title">Related reading</h2>
+      <ul class="guide-chips">
+        <li><a href="../which-devices-need-fcc-authorization/">Which devices need FCC authorization?</a></li>
+        <li><a href="../fcc-authorization-cost-factors/">What FCC authorization cost depends on</a></li>
+        <li><a href="../../../resources/">All guides</a></li>
+      </ul>
     </div>
   </section>
   <section class="section">
     <div class="container rf-wrap">
       <h2 class="rf-title">Sources</h2>
       <ul class="sources">
-        <li><a href="https://www.fcc.gov/general/equipment-authorization-procedures" rel="noopener" target="_blank">FCC — Equipment Authorization Procedures</a></li>
+        <li><a href="https://www.fcc.gov/general/equipment-authorization-procedures" rel="noopener" target="_blank">FCC &mdash; Equipment Authorization Procedures</a></li>
+        <li><a href="https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-2/subpart-J/section-2.1077" rel="noopener" target="_blank">eCFR &mdash; 47 CFR 2.1077 Compliance information (SDoC)</a></li>
+        <li><a href="https://www.fcc.gov/oet/ea/fccid" rel="noopener" target="_blank">FCC &mdash; FCC ID Search</a></li>
       </ul>
-      <p style="margin-top:1.25rem"><a class="btn btn-primary" href="../../">FCC certification →</a></p>
+      <p style="margin-top:1.25rem"><a class="btn btn-primary" href="../../">FCC certification →</a> <a class="btn btn-ghost" href="../../../contact/index.html">Request a quote</a></p>
     </div>
   </section>
 </main>
@@ -166,7 +219,7 @@
     <div>
       <h3>Guides</h3>
       <ul>
-        <li><a href="../../../resources/">What is a UFI?</a></li>
+        <li><a href="../../../ufi-pcn/guide/what-is-a-ufi/">What is a UFI?</a></li>
         <li><a href="../../../ufi-pcn/guide/who-must-notify/index.html">Who must notify?</a></li>
         <li><a href="../../../ufi-pcn/guide/which-mixtures-need-pcn/index.html">Which mixtures need a PCN?</a></li>
         <li><a href="../../../about/index.html">About</a></li>
