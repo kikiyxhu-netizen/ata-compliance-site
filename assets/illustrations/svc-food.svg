@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" role="img" aria-label="Food facility registration illustration">
+  <defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#D97706"/></linearGradient></defs>
+  <rect width="480" height="280" rx="24" fill="#FFFBEB"/>
+  <ellipse cx="240" cy="200" rx="150" ry="28" fill="#FDE68A" opacity=".7"/>
+  <path d="M140 170c20-70 60-110 100-110s80 40 100 110" fill="url(#f)"/>
+  <ellipse cx="240" cy="170" rx="100" ry="22" fill="#FBBF24"/>
+  <rect x="310" y="60" width="110" height="130" rx="12" fill="#fff" stroke="#F59E0B"/>
+  <rect x="328" y="80" width="74" height="8" rx="4" fill="#FDE68A"/>
+  <rect x="328" y="100" width="60" height="8" rx="4" fill="#FDE68A"/>
+  <rect x="328" y="120" width="74" height="8" rx="4" fill="#FDE68A"/>
+  <rect x="328" y="150" width="50" height="22" rx="11" fill="#D97706"/>
+  <circle cx="120" cy="90" r="28" fill="#84CC16"/>
+  <path d="M120 70c8 10 8 20 0 32c-8-12-8-22 0-32z" fill="#166534"/>
+</svg>
