@@ -860,3 +860,33 @@ main.v3 .rf-title { color: var(--v3-ink); }
   .guide-article .table-wrap th,
   .guide-article .table-wrap td { overflow-wrap: normal; word-break: normal; }
 }
+
+/* v11: four deadline cards on the homepage; about page service list */
+.pp-deadlines { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1100px) { .pp-deadlines { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .pp-deadlines { grid-template-columns: 1fr; } }
+.about-services { columns: 2; margin: .4rem 0 1rem; }
+@media (max-width: 560px) { .about-services { columns: 1; } }
+
+/* v11: example QR code on the battery service hero */
+.svc-accent-battery .rf-side .qr-example {
+  position: absolute; top: 1.2rem; right: 1.2rem; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: .55rem;
+  width: 168px; padding: .7rem .7rem .8rem;
+  background: #fff; color: var(--text); text-decoration: none;
+  border-radius: 14px; border-top: 4px solid var(--v3-accent);
+  box-shadow: 0 14px 30px rgba(10,31,77,.25);
+}
+.svc-accent-battery .rf-side .qr-example img { display: block; width: 120px; height: 120px; }
+.svc-accent-battery .rf-side .qr-example-text { display: block; font-size: .8rem; line-height: 1.35; text-align: center; color: #334155; }
+.svc-accent-battery .rf-side .qr-example-text strong { display: block; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--v3-accent-deep); margin-bottom: .15rem; }
+@media (max-width: 960px) {
+  .svc-accent-battery .rf-side .qr-example {
+    position: static; flex-direction: row; align-items: center; gap: .9rem;
+    width: auto; margin: .9rem 1rem 0; padding: .75rem .9rem;
+  }
+  .svc-accent-battery .rf-side .qr-example img { width: 104px; height: 104px; flex: 0 0 104px; }
+  .svc-accent-battery .rf-side .qr-example-text strong { white-space: nowrap; }
+  .svc-accent-battery .rf-side .qr-example-text { text-align: left; font-size: .92rem; }
+  .svc-accent-battery .rf-side .rf-date { margin-top: .75rem; }
+}
