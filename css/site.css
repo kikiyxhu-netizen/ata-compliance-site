@@ -860,3 +860,10 @@ main.v3 .rf-title { color: var(--v3-ink); }
   .guide-article .table-wrap th,
   .guide-article .table-wrap td { overflow-wrap: normal; word-break: normal; }
 }
+
+/* v11: four deadline cards on the homepage; about page service list */
+.pp-deadlines { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1100px) { .pp-deadlines { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .pp-deadlines { grid-template-columns: 1fr; } }
+.about-services { columns: 2; margin: .4rem 0 1rem; }
+@media (max-width: 560px) { .about-services { columns: 1; } }
