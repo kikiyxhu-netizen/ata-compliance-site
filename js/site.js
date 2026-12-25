@@ -51,6 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
     fcc: 'FCC certification',
     laser: 'Laser product report (FDA/CDRH)',
     ufi: 'UFI & PCN notification',
+    msds: 'SDS / MSDS preparation',
     eudr: 'EUDR due diligence',
     food: 'FDA food facility registration',
     dot: 'Auto parts DOT',

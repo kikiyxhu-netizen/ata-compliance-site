@@ -2,6 +2,6 @@
   <rect x="1" y="1" width="358" height="138" rx="10" fill="#FAFBFF" stroke="#003399" stroke-width="2"/>
   <text x="24" y="42" fill="#5A6570" font-family="Arial, Helvetica, sans-serif" font-size="13">Product label (schematic)</text>
   <text x="24" y="78" fill="#003399" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">UFI:</text>
-  <text x="78" y="78" fill="#1A2330" font-family="Consolas, Menlo, monospace" font-size="20" font-weight="700">YV9K-3J9A-G209-C2T7</text>
-  <text x="24" y="112" fill="#5A6570" font-family="Arial, Helvetica, sans-serif" font-size="11">Example format shown by ECHA — not a code for any real product</text>
+  <text x="78" y="78" fill="#1A2330" font-family="Consolas, Menlo, monospace" font-size="20" font-weight="700">XXXX-XXXX-XXXX-XXXX</text>
+  <text x="24" y="112" fill="#5A6570" font-family="Arial, Helvetica, sans-serif" font-size="11">Sample only — not a real UFI</text>
 </svg>

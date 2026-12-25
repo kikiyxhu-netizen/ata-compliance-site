@@ -6,6 +6,100 @@
 <title>PCN Registration Fees &amp; UFI Pricing | ATA Testing</title>
 <meta name="description" content="PCN registration fees and UFI pricing by number of components: from €320 per formulation. Clear inclusions and exclusions.">
 <link rel="stylesheet" href="../../css/site.css">
+<style>
+.ufi-delivery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin: 0 0 1.25rem;
+  background: #002266;
+  color: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.ufi-delivery p {
+  margin: 0;
+  padding: .95rem 1.15rem;
+  font-weight: 700;
+  font-size: 1.08rem;
+  line-height: 1.4;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+.ufi-delivery p + p { border-left: 1px solid rgba(255,255,255,.28); }
+@media (max-width: 700px) {
+  .ufi-delivery { grid-template-columns: 1fr; }
+  .ufi-delivery p + p { border-left: 0; border-top: 1px solid rgba(255,255,255,.28); }
+}
+.table-wrap th,
+.table-wrap td {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+@media (max-width: 700px) {
+  .table-wrap { overflow-x: visible; }
+  .table-wrap table,
+  .table-wrap tbody,
+  .table-wrap tr,
+  .table-wrap td {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  .table-wrap thead { display: none; }
+  .table-wrap tr {
+    border-bottom: 1px solid #E2E6EA;
+    padding: .9rem 1rem .75rem;
+  }
+  .table-wrap tr:last-child { border-bottom: 0; }
+  .table-wrap td {
+    border-bottom: 0;
+    padding: 0 0 .7rem;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  .table-wrap td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: .15rem;
+    color: #002266;
+    font-size: .78rem;
+    font-weight: 700;
+  }
+  .table-wrap td:empty { display: none; }
+}
+.ufi-expedite {
+  margin: -0.55rem 0 1.25rem;
+  background: #002266;
+  color: #fff;
+  border-radius: 0 0 10px 10px;
+  padding: .85rem 1.15rem 1rem;
+}
+.ufi-delivery { margin-bottom: 0; border-radius: 10px 10px 0 0; }
+.ufi-expedite p {
+  margin: 0 0 .45rem;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.02rem;
+  line-height: 1.4;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.ufi-expedite ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ufi-expedite li {
+  margin: 0;
+  padding: .18rem 0;
+  color: #fff;
+  font-size: .98rem;
+  line-height: 1.45;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+</style>
 <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
 <link rel="canonical" href="https://ata-compliance.com/ufi-pcn/pricing/">
 <meta property="og:url" content="https://ata-compliance.com/ufi-pcn/pricing/">
@@ -36,6 +130,7 @@
         <a href="../../fcc-equipment-authorization/">FCC certification</a>
         <a href="../../laser-fda-product-report/">FDA laser product report</a>
         <a href="../../ufi-pcn/">UFI & poison centre notification</a>
+        <a href="../../msds-sds/">SDS / MSDS preparation</a>
         <a href="../../eudr-due-diligence/">EUDR due diligence</a>
         <a href="../../food-fda-facility-registration/">FDA food facility registration</a>
         <a href="../../auto-parts-dot/">Auto parts DOT applications</a>
@@ -58,15 +153,27 @@
 <div class="answer-box"><p><strong>Short answer:</strong> Our PCN registration price starts from €320 per formulation for a PCN dossier + UFI with up to 5 components, and from €450 per formulation for 6–15 components. More than 15 components, or formulations containing fragrance mixtures, are quoted after SDS review. A PCN dossier update is €120–180. Member state national fees, where a country charges one, are not included and are quoted separately.</p></div>
 </div></section>
 <section class="section"><div class="container">
+<div class="ufi-delivery">
+<p>Delivery within one week.</p>
+<p>Paid expedited delivery in 3 working days.</p>
+</div>
+<div class="ufi-expedite">
+<p>The expedited price is the standard price plus 50%.</p>
+<ul>
+<li>From €320 per formulation → expedited From €480 per formulation</li>
+<li>From €450 per formulation → expedited From €675 per formulation</li>
+<li>€120–180 → expedited €180–270</li>
+</ul>
+</div>
 <div class="table-wrap"><table>
 <thead><tr><th>Service</th><th>From price</th><th>Notes</th></tr></thead>
 <tbody>
-<tr><td>PCN dossier + UFI, up to 5 components</td><td><strong>From €320</strong> per formulation</td><td>Includes UFI, EuPCS, IUCLID dossier preparation and submission support</td></tr>
-<tr><td>PCN dossier + UFI, 6–15 components</td><td><strong>From €450</strong> per formulation</td><td>Same deliverables; higher composition complexity</td></tr>
-<tr><td>More than 15 components, or containing fragrance mixtures</td><td>Quoted after SDS review</td><td>Fragrance mixtures / MiM often need a closer look</td></tr>
-<tr><td>PCN dossier update</td><td>€120–180</td><td>Depends on the change; confirm case by case</td></tr>
-<tr><td>Additional trade name / point of sale</td><td>Quoted separately</td><td>When a new UFI or dossier entry is required</td></tr>
-<tr><td>SDS preparation (EU CLP format)</td><td>Quoted separately</td><td></td></tr>
+<tr><td data-label="Service">PCN dossier + UFI, up to 5 components</td><td data-label="From price"><strong>From €320</strong> per formulation</td><td data-label="Notes">Includes UFI, EuPCS, IUCLID dossier preparation and submission support</td></tr>
+<tr><td data-label="Service">PCN dossier + UFI, 6–15 components</td><td data-label="From price"><strong>From €450</strong> per formulation</td><td data-label="Notes">Same deliverables; higher composition complexity</td></tr>
+<tr><td data-label="Service">More than 15 components, or containing fragrance mixtures</td><td data-label="From price">Quoted after SDS review</td><td data-label="Notes">Fragrance mixtures / MiM often need a closer look</td></tr>
+<tr><td data-label="Service">PCN dossier update</td><td data-label="From price">€120–180</td><td data-label="Notes">Depends on the change; confirm case by case</td></tr>
+<tr><td data-label="Service">Additional trade name / point of sale</td><td data-label="From price">Quoted separately</td><td data-label="Notes">When a new UFI or dossier entry is required</td></tr>
+<tr><td data-label="Service">SDS preparation (EU CLP format)</td><td data-label="From price">Quoted separately</td><td data-label="Notes"></td></tr>
 </tbody></table></div>
 <div class="card-grid" style="margin-top:1.5rem">
 <article class="card"><h3>Usually included</h3>
@@ -103,6 +210,7 @@
           <li><a href="../../fcc-equipment-authorization/">FCC certification</a></li>
           <li><a href="../../laser-fda-product-report/">FDA laser product report</a></li>
           <li><a href="../../ufi-pcn/">UFI & poison centre notification</a></li>
+          <li><a href="../../msds-sds/">SDS / MSDS preparation</a></li>
           <li><a href="../../eudr-due-diligence/">EUDR due diligence</a></li>
           <li><a href="../../food-fda-facility-registration/">FDA food facility registration</a></li>
           <li><a href="../../auto-parts-dot/">Auto parts DOT applications</a></li>
