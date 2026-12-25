@@ -15,6 +15,7 @@ ATA Testing prepares documents, checks which rules apply, and supports submissio
 - [Auto Parts DOT & NHTSA Manufacturer Support](https://ata-compliance.com/auto-parts-dot/): manufacturer registration and FMVSS self-certification support.
 - [Battery QR Code & Battery Passport Services](https://ata-compliance.com/battery-qr-code-battery-passport/): EU Battery Regulation labelling and passport preparation.
 - [EUDR Due Diligence Support](https://ata-compliance.com/eudr-due-diligence/): due diligence statement preparation support.
+- [SDS / MSDS Preparation for Mixtures](https://ata-compliance.com/msds-sds/): EU CLP format safety data sheet preparation for mixtures.
 
 ## Guides
 
