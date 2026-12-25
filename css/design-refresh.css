@@ -1,0 +1,870 @@
+/* Design refresh 2026-12-24 (local preview only): ATIC-style moving hero, FDA-peer trust strip, qualifications */
+.dr-deadline { background: #0B1F4D; color: #E8EEFB; font-size: .86rem; }
+.dr-deadline .container { display: flex; flex-wrap: wrap; gap: .35rem 1.4rem; align-items: center; justify-content: center; padding: .45rem 0; }
+.dr-deadline a { color: #fff; text-decoration: none; display: inline-flex; gap: .4rem; align-items: center; }
+.dr-deadline a:hover { text-decoration: underline; }
+.dr-deadline strong { color: #FFD84D; font-weight: 700; }
+.dr-deadline .dr-tag { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; background: rgba(255,255,255,.14); padding: .1rem .45rem; border-radius: 999px; }
+
+/* ---------- Homepage hero: full-bleed moving laboratory background ---------- */
+.pp-hero.dr-hero { position: relative; isolation: isolate; overflow: hidden; background: #07173A; color: #fff; padding: 0; }
+.pp-hero.dr-hero::before, .pp-hero.dr-hero::after { content: none; }
+.dr-hero-bg { position: absolute; inset: -4%; z-index: -2; background: url("../assets/photos/hero.webp") 62% 50% / cover no-repeat; animation: dr-pan 26s ease-in-out infinite alternate; will-change: transform; }
+.dr-hero-shade { position: absolute; inset: 0; z-index: -1; background:
+  linear-gradient(90deg, rgba(5,16,44,.94) 0%, rgba(5,16,44,.84) 42%, rgba(5,16,44,.45) 72%, rgba(5,16,44,.30) 100%),
+  linear-gradient(180deg, rgba(5,16,44,.35) 0%, rgba(5,16,44,0) 40%, rgba(5,16,44,.55) 100%); }
+.dr-hero-shade::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(120,170,255,.10) 48%, transparent 62%); background-size: 250% 100%; animation: dr-sheen 14s linear infinite; }
+@keyframes dr-pan { from { transform: scale(1.02) translate3d(0,0,0); } to { transform: scale(1.12) translate3d(-2.5%,-1.5%,0); } }
+@keyframes dr-sheen { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+@keyframes dr-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .dr-hero-bg, .dr-gear, .dr-hero-shade::after { animation: none !important; } }
+
+.pp-hero.dr-hero .pp-hero-grid { grid-template-columns: 1.15fr .85fr; padding: 4.2rem 0 2.2rem; }
+.pp-hero.dr-hero h1 { color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.35); }
+.pp-hero.dr-hero h1 .hl { color: #7FE3DC; }
+.pp-hero.dr-hero .pp-lead { color: #DCE5F6; }
+.pp-hero.dr-hero .pill { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.3); color: #fff; }
+.pp-hero.dr-hero .btn-secondary { background: rgba(255,255,255,.08); color: #fff; border-color: rgba(255,255,255,.7); }
+.pp-hero.dr-hero .pp-trust li { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.25); }
+.pp-hero.dr-hero .pp-hero-visual { padding: 0 0 0 1rem; }
+.pp-hero.dr-hero .pp-hero-visual::before, .pp-hero.dr-hero .pp-hero-sq { display: none; }
+.dr-brand-card { background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-radius: 22px; padding: 1.1rem; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+.dr-brand-card img { border-radius: 14px; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.dr-brand-card .dr-brand-cap { display: flex; gap: .7rem; align-items: center; margin-top: .85rem; color: #fff; font-size: .9rem; line-height: 1.4; }
+.dr-brand-card .dr-brand-cap strong { display: block; font-size: 1rem; }
+.dr-brand-card .dr-brand-cap span { color: #C9D6EE; }
+.pp-hero.dr-hero .pp-finder { box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+.pp-hero.dr-hero .pp-finder-wrap { margin-top: .6rem; padding-bottom: 2.4rem; }
+
+/* ---------- Trust strip (FDA peers' number bar, filled only with verifiable facts) ---------- */
+.dr-trust { background: #fff; border-bottom: 1px solid var(--border); }
+.dr-trust .container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.dr-trust .dr-t { padding: 1.25rem 1.1rem; border-left: 1px solid var(--border); display: flex; gap: .8rem; align-items: flex-start; }
+.dr-trust .dr-t:first-child { border-left: 0; }
+.dr-trust .dr-ico { flex: 0 0 42px; width: 42px; height: 42px; border-radius: 12px; background: #EEF2FA; display: grid; place-items: center; color: #003399; }
+.dr-trust .dr-ico svg { width: 22px; height: 22px; }
+.dr-trust strong { display: block; color: #0B1F4D; font-size: 1.02rem; line-height: 1.25; }
+.dr-trust span { display: block; color: var(--muted); font-size: .84rem; margin-top: .15rem; }
+
+/* ---------- Brand introduction (ATIC "About Us" block) ---------- */
+.dr-about { background: #F5F7FB; }
+.dr-about-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 2.6rem; align-items: center; }
+.dr-about-media { position: relative; }
+.dr-about-media img { border-radius: 22px; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; box-shadow: 0 18px 40px rgba(10,31,77,.18); }
+.dr-about-media .dr-about-badge { position: absolute; right: -0.6rem; bottom: -1rem; background: #0B2A6B; color: #fff; border-radius: 16px; padding: .8rem 1rem; font-size: .86rem; box-shadow: 0 12px 26px rgba(10,31,77,.28); }
+.dr-about-media .dr-about-badge strong { display: block; font-size: 1.05rem; }
+.dr-kicker { display: inline-block; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: #0E8C86; margin-bottom: .5rem; }
+.dr-about h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
+.dr-about-points { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin: 1.1rem 0 1.2rem; padding: 0; list-style: none; }
+.dr-about-points li { margin: 0; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: .7rem .85rem; font-size: .9rem; }
+.dr-about-points strong { display: block; color: #0B1F4D; }
+
+/* ---------- Qualifications ---------- */
+.dr-quals { background: #fff; }
+.dr-quals-head { display: flex; justify-content: space-between; gap: 1.5rem; align-items: flex-end; flex-wrap: wrap; margin-bottom: 1.2rem; }
+.dr-quals-head p { max-width: 40rem; color: var(--muted); margin: 0; }
+.dr-qual-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.dr-qual { display: flex; flex-direction: column; background: #F8FAFD; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; text-decoration: none; color: inherit; transition: transform .2s, box-shadow .2s; }
+.dr-qual:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(10,31,77,.14); color: inherit; }
+.dr-qual .dr-qual-img { background: #fff; padding: .7rem; display: grid; place-items: center; height: 210px; border-bottom: 1px solid var(--border); }
+.dr-qual img { max-height: 100%; width: auto; max-width: 100%; object-fit: contain; box-shadow: 0 2px 10px rgba(10,31,77,.12); }
+.dr-qual .dr-qual-txt { padding: .75rem .85rem .9rem; }
+.dr-qual strong { display: block; color: #0B1F4D; font-size: .95rem; line-height: 1.3; }
+.dr-qual span { display: block; color: var(--muted); font-size: .8rem; margin-top: .2rem; }
+.dr-qual-note { margin: .9rem 0 0; font-size: .8rem; color: var(--muted); }
+
+/* compact qualification row on service pages */
+.dr-qual-strip { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; background: #F5F7FB; border: 1px solid var(--border); border-radius: 16px; padding: .9rem 1rem; }
+.dr-qual-strip .dr-qs-label { font-weight: 700; color: #0B1F4D; margin-right: .3rem; }
+.dr-qual-strip a.dr-qs { display: flex; gap: .55rem; align-items: center; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: .35rem .7rem .35rem .35rem; text-decoration: none; color: #0B1F4D; font-size: .84rem; font-weight: 600; }
+.dr-qual-strip a.dr-qs img { height: 46px; width: auto; border-radius: 4px; }
+.dr-qual-strip .dr-qs-more { margin-left: auto; font-size: .86rem; font-weight: 600; }
+
+/* ---------- Service pages: dark hero over the page photo (ATIC style) ---------- */
+main.v3 .rf-hero.dr-cover { position: relative; isolation: isolate; overflow: hidden; background: #07173A; color: #fff; padding: 1.6rem 0 2.6rem; }
+main.v3 .rf-hero.dr-cover .dr-hero-bg { inset: -4%; }
+main.v3 .rf-hero.dr-cover .rf-hero-grid, main.v3 .rf-hero.dr-cover .rf-hero-grid { background: transparent; border-radius: 0; grid-template-columns: 1.1fr .9fr; gap: 2.4rem; overflow: visible; }
+main.v3 .rf-hero.dr-cover .rf-hero-grid > div:first-child { padding: 1.2rem 0 1rem; }
+main.v3 .rf-hero.dr-cover h1 { color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.4); }
+main.v3 .rf-hero.dr-cover .rf-lead { color: #DCE5F6; }
+main.v3 .rf-hero.dr-cover .breadcrumbs, main.v3 .rf-hero.dr-cover .breadcrumbs a { color: #B9C7E3; }
+main.v3 .rf-hero.dr-cover .pill { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.3); }
+main.v3 .rf-hero.dr-cover .rf-mail { color: #fff; }
+main.v3 .rf-hero.dr-cover .btn-secondary { background: rgba(255,255,255,.08); color: #fff; border-color: rgba(255,255,255,.7); }
+main.v3 .rf-hero.dr-cover .btn-primary { background: #fff; color: #0B2A6B; }
+main.v3 .rf-hero.dr-cover .btn-primary:hover { background: #E8EEFB; }
+.dr-visual { position: relative; border-radius: 22px; overflow: hidden; box-shadow: 0 22px 50px rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.18); }
+.dr-visual > img, main.v3 .rf-hero.dr-cover .dr-visual .rf-art.rf-photo img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; min-height: 0; }
+main.v3 .rf-hero.dr-cover .dr-visual .rf-art.rf-photo { min-height: 0; background: transparent; }
+.dr-visual .dr-side-inner { position: relative; }
+main.v3 .rf-hero.dr-cover .rf-side .rf-date { position: absolute; }
+.dr-hero-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.1rem 0 0; padding: 0; list-style: none; }
+.dr-hero-chips li { margin: 0; font-size: .82rem; font-weight: 600; color: #fff; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: .3rem .75rem; }
+.dr-wa { display: inline-flex; align-items: center; gap: .45rem; }
+
+/* DOT: rotating gear motif behind the hero */
+.dr-gear { position: absolute; z-index: -1; right: -9%; top: -22%; width: min(62vw, 760px); aspect-ratio: 1; opacity: .16; animation: dr-spin 90s linear infinite; pointer-events: none; }
+.dr-gear.small { right: auto; left: -12%; top: auto; bottom: -40%; width: min(40vw, 460px); opacity: .10; animation-direction: reverse; animation-duration: 120s; }
+.svc-accent-dot .dr-hero-bg { background-position: 50% 50%; }
+
+/* "What we help with" / cards: icon treatment */
+main.v3 .rf-card { position: relative; }
+.dr-step-ico { width: 40px; height: 40px; border-radius: 11px; background: #EEF2FA; display: grid; place-items: center; margin-bottom: .6rem; color: #003399; }
+.dr-step-ico svg { width: 21px; height: 21px; }
+
+@media (max-width: 960px) {
+  .pp-hero.dr-hero .pp-hero-grid { grid-template-columns: 1fr; padding: 2.4rem 0 1.2rem; gap: 1.4rem; }
+  .dr-hero-shade { background: linear-gradient(180deg, rgba(5,16,44,.90) 0%, rgba(5,16,44,.82) 60%, rgba(5,16,44,.92) 100%); }
+  .dr-trust .container { grid-template-columns: 1fr 1fr; }
+  .dr-trust .dr-t:nth-child(3) { border-left: 0; }
+  .dr-trust .dr-t { border-top: 1px solid var(--border); }
+  .dr-trust .dr-t:nth-child(-n+2) { border-top: 0; }
+  .dr-about-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .dr-qual-grid { grid-template-columns: repeat(2, 1fr); }
+  main.v3 .rf-hero.dr-cover .rf-hero-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+  main.v3 .rf-hero.dr-cover .rf-hero-grid > div:first-child { padding: .4rem 0 .2rem; }
+  .dr-visual > img, main.v3 .rf-hero.dr-cover .dr-visual .rf-art.rf-photo img { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 560px) {
+  .dr-deadline .container { justify-content: flex-start; font-size: .8rem; }
+  .dr-deadline .dr-hide-m { display: none; }
+  .dr-trust .container { grid-template-columns: 1fr; }
+  .dr-trust .dr-t { border-left: 0; border-top: 1px solid var(--border); padding: .85rem .2rem; }
+  .dr-trust .dr-t:first-child { border-top: 0; }
+  .dr-about-points { grid-template-columns: 1fr; }
+  .dr-qual .dr-qual-img { height: 170px; }
+  .dr-qual-strip .dr-qs-more { margin-left: 0; }
+}
+
+/* Homepage: focused FDA food biennial renewal reminder (this week), above the hero */
+.dr-renewal { background: linear-gradient(90deg, #FFF4D6 0%, #FFE9B0 100%); border-bottom: 1px solid #E7C76A; color: #3A2A00; }
+.dr-renewal-inner { display: flex; align-items: center; gap: .7rem 1rem; padding: .6rem 0; flex-wrap: wrap; }
+.dr-renewal-badge { flex: 0 0 auto; background: #B22234; color: #fff; font-weight: 800; font-size: .76rem; letter-spacing: .04em; text-transform: uppercase; padding: .28rem .6rem; border-radius: 999px; }
+.dr-renewal-text { margin: 0; flex: 1 1 420px; font-size: .93rem; line-height: 1.4; }
+.dr-renewal-text strong { color: #5A1A12; }
+.dr-renewal-text span { color: #4A3A12; }
+.dr-renewal-actions { display: flex; align-items: center; gap: .8rem; flex: 0 0 auto; }
+.dr-renewal-link { font-weight: 700; color: #0B2A6B; white-space: nowrap; }
+.dr-renewal .dr-renewal-btn { background: #0B2A6B; color: #fff; border-radius: 999px; white-space: nowrap; }
+.dr-renewal .dr-renewal-btn:hover { background: #003399; color: #fff; }
+@media (max-width: 560px) {
+  .dr-renewal-inner { gap: .45rem .6rem; padding: .55rem 0; }
+  .dr-renewal-text { flex-basis: 100%; font-size: .88rem; }
+  .dr-renewal-text span { display: none; }
+  .dr-renewal-actions { width: 100%; justify-content: space-between; }
+}
+
+/* fix: qualification thumbnails must stay inside their frame */
+.dr-qual .dr-qual-img { overflow: hidden; }
+.dr-qual .dr-qual-img img { height: 100% !important; width: auto !important; max-width: 100%; object-fit: contain; }
+
+/* Number strip: figures published on the company's official site, labelled as published */
+.dr-numbers { background: linear-gradient(120deg, #0B2A6B, #003399 60%, #0E6F8C 140%); color: #fff; padding: 1.6rem 0 1.1rem; }
+.dr-numbers-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; }
+.dr-numbers .dr-n { text-align: center; padding: .4rem .8rem; border-left: 1px solid rgba(255,255,255,.18); }
+.dr-numbers .dr-n:first-child { border-left: 0; }
+.dr-num { font-size: clamp(2rem, 3.4vw, 2.9rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; color: #fff; }
+.dr-num::first-letter { color: #fff; }
+.dr-lbl { margin-top: .35rem; font-size: .9rem; color: #CFE0FF; line-height: 1.35; }
+.dr-numbers-note { margin: .9rem 0 0; text-align: center; font-size: .84rem; }
+.dr-numbers-note a { color: #fff; font-weight: 600; }
+/* Mobile: all five figures in one compact row (was 2 columns = three rows with 200+ alone) */
+@media (max-width: 760px) {
+  main .dr-numbers .container { width: calc(100% - 0.8rem); margin-left: auto; margin-right: auto; }
+  .dr-numbers { padding: 1rem 0 .8rem; }
+  .dr-numbers-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; }
+  .dr-numbers .dr-n { padding: .2rem .18rem; border-left: 1px solid rgba(255,255,255,.18); }
+  .dr-numbers .dr-n:first-child { border-left: 0; }
+  .dr-numbers .dr-n:last-child { grid-column: auto; border-left: 1px solid rgba(255,255,255,.18); }
+  .dr-numbers .dr-num { font-size: clamp(1.05rem, 5.1vw, 1.3rem); letter-spacing: -0.03em; white-space: nowrap; }
+  .dr-numbers .dr-lbl { font-size: .64rem; margin-top: .25rem; line-height: 1.25; overflow-wrap: anywhere; }
+  .dr-numbers-note { margin-top: .7rem; font-size: .8rem; }
+}
+@media (max-width: 340px) {
+  .dr-numbers .dr-lbl { font-size: .6rem; }
+}
+
+/* Mobile: keep laser/battery fact cards in normal flow under the photo (no clipping) */
+@media (max-width: 960px) {
+  main.v3 .rf-hero.dr-cover .rf-side.dr-visual { overflow: visible; background: transparent; border: 0; box-shadow: none; }
+  main.v3 .rf-hero.dr-cover .rf-side.dr-visual .rf-art.rf-photo { border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,.18); box-shadow: 0 16px 36px rgba(0,0,0,.4); }
+  main.v3 .rf-hero.dr-cover .rf-side.dr-visual .rf-date { position: static; max-width: none; margin: .8rem 0 0; }
+  main.v3 .rf-hero.dr-cover .rf-side.dr-visual .qr-example { position: static; margin: .8rem 0 0; max-width: none; width: auto; transform: none; }
+}
+
+/* DOT v2 (2026-12-24): automotive highway video background instead of gears */
+.dr-dot-video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 40% 60%; pointer-events: none; background: transparent; }
+.svc-accent-dot .dr-hero-bg { animation: none; inset: 0; }
+.svc-accent-dot .dr-hero-shade { background:
+  linear-gradient(90deg, rgba(5,16,44,.90) 0%, rgba(5,16,44,.72) 45%, rgba(5,16,44,.30) 75%, rgba(5,16,44,.22) 100%),
+  linear-gradient(180deg, rgba(5,16,44,.30) 0%, rgba(5,16,44,0) 40%, rgba(5,16,44,.45) 100%); }
+@media (max-width: 960px) {
+  .svc-accent-dot .dr-hero-shade { background: linear-gradient(180deg, rgba(5,16,44,.74) 0%, rgba(5,16,44,.60) 55%, rgba(5,16,44,.70) 100%); }
+  .dr-dot-video { object-position: 30% 60%; }
+}
+@media (prefers-reduced-motion: reduce) { .dr-dot-video { display: none !important; } }
+
+/* DOT v3 (2026-12-24): lighter overlay so the moving road and cars are clearly visible */
+.svc-accent-dot .dr-hero-shade { background:
+  linear-gradient(90deg, rgba(5,16,44,.66) 0%, rgba(5,16,44,.50) 45%, rgba(5,16,44,.16) 75%, rgba(5,16,44,.10) 100%),
+  linear-gradient(180deg, rgba(5,16,44,.22) 0%, rgba(5,16,44,0) 40%, rgba(5,16,44,.32) 100%); }
+main.v3.svc-accent-dot .rf-hero.dr-cover h1 { text-shadow: 0 2px 4px rgba(0,0,0,.55), 0 2px 18px rgba(0,0,0,.55); }
+main.v3.svc-accent-dot .rf-hero.dr-cover .rf-lead { color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.75), 0 2px 12px rgba(0,0,0,.6); }
+main.v3.svc-accent-dot .rf-hero.dr-cover .breadcrumbs, main.v3.svc-accent-dot .rf-hero.dr-cover .breadcrumbs a { color: #E3EAF8; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+main.v3.svc-accent-dot .rf-hero.dr-cover .rf-mail { text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+main.v3.svc-accent-dot .rf-hero.dr-cover .pill { background: rgba(5,16,44,.42); border-color: rgba(255,255,255,.45); }
+main.v3.svc-accent-dot .dr-hero-chips li { background: rgba(5,16,44,.42); border-color: rgba(255,255,255,.45); text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+@media (max-width: 960px) {
+  .svc-accent-dot .dr-hero-shade { background:
+    linear-gradient(180deg, rgba(5,16,44,.46) 0%, rgba(5,16,44,.36) 45%, rgba(5,16,44,.30) 75%, rgba(5,16,44,.40) 100%); }
+}
+
+/* ===== Anna 08:42 (2026-12-24): selling-point cards, aligned number labels, DOT tire visual ===== */
+/* Service cards: titles always two lines (explicit break), two highlighted selling points, one date slot */
+.pp-svc .pp-card h3 { line-height: 1.3; min-height: 2.6em; display: block; }
+.pp-svc .pp-card .pp-pts { list-style: none; margin: .1rem 1.15rem 0; padding: 0; display: flex; flex-direction: column; gap: .38rem; flex: 0 0 auto; min-height: calc(2 * 1.75em + .38rem); }
+.pp-svc .pp-card .pp-pts li { margin: 0; display: flex; align-items: center; gap: .45rem; font-size: .86rem; font-weight: 600; line-height: 1.3; color: #0B2A6B; background: #F1F5FC; border: 1px solid #DCE5F5; border-radius: 8px; padding: .28rem .55rem; min-height: 1.75em; }
+.pp-svc .pp-card .pp-pts li::before { content: ""; flex: 0 0 7px; width: 7px; height: 7px; border-radius: 50%; background: #0E8C86; box-shadow: 0 0 0 3px rgba(14,140,134,.16); }
+.pp-svc .pp-card .pp-date-slot { margin: 0; min-height: 1.3em; font-size: .8rem; line-height: 1.3; font-weight: 700; color: #8A5A00; display: flex; align-items: center; gap: .35rem; }
+.pp-svc .pp-card .pp-date-slot:not([aria-hidden])::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #E0A100; }
+.pp-svc .pp-card .pp-more { margin-top: auto; }
+
+/* Number strip: certata-style icon above each figure; labels fixed to two lines */
+.dr-numbers .dr-nico { display: grid; place-items: center; width: 46px; height: 46px; margin: 0 auto .45rem; border-radius: 50%; color: #9FF0E8; background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.28); }
+.dr-numbers .dr-nico svg { width: 24px; height: 24px; }
+.dr-numbers .dr-lbl { line-height: 1.35; min-height: 2.7em; }
+.dr-numbers .dr-num { font-weight: 800; }
+@media (max-width: 760px) {
+  .dr-numbers .dr-nico { width: 28px; height: 28px; margin-bottom: .3rem; }
+  .dr-numbers .dr-nico svg { width: 15px; height: 15px; }
+  .dr-numbers .dr-lbl { font-size: .62rem; line-height: 1.3; min-height: 2.6em; overflow-wrap: normal; word-break: keep-all; hyphens: none; }
+}
+@media (max-width: 340px) {
+  .dr-numbers .dr-lbl { font-size: .56rem; }
+}
+
+/* DOT: tire sidewall with molded DOT marking instead of highway; smooth CSS drift (no video decode) */
+.svc-accent-dot .dr-hero-bg.dr-dot-tire { inset: -6%; background: url("../assets/photos/dot-hero-bg.webp") 62% 78% / cover no-repeat; animation: dr-dot-drift 12s ease-in-out infinite alternate; will-change: transform; backface-visibility: hidden; }
+@keyframes dr-dot-drift { from { transform: translate3d(2.5%,1.5%,0) scale(1.06); } to { transform: translate3d(-4.5%,-3.5%,0) scale(1.22); } }
+.svc-accent-dot .dr-hero-shade { background:
+  linear-gradient(90deg, rgba(5,16,44,.80) 0%, rgba(5,16,44,.62) 42%, rgba(5,16,44,.22) 72%, rgba(5,16,44,.12) 100%),
+  linear-gradient(180deg, rgba(5,16,44,.28) 0%, rgba(5,16,44,0) 40%, rgba(5,16,44,.30) 100%); }
+@media (max-width: 960px) {
+  .svc-accent-dot .dr-hero-bg.dr-dot-tire { background-size: auto 136%; background-position: 22% 78%; }
+  .svc-accent-dot .dr-hero-shade { background:
+    linear-gradient(180deg, rgba(5,16,44,.62) 0%, rgba(5,16,44,.50) 45%, rgba(5,16,44,.36) 75%, rgba(5,16,44,.40) 100%); }
+}
+@media (prefers-reduced-motion: reduce) { .svc-accent-dot .dr-hero-bg.dr-dot-tire { animation: none !important; } }
+.dr-credit { font-size: .74rem; opacity: .8; }
+/* DOT v4 crops: keep the molded DOT marking inside every crop */
+.pp-svc .pp-card[data-accent="dot"] .pp-photo { object-position: 50% 100%; }
+main.v3.svc-accent-dot .rf-hero.dr-cover .dr-visual .rf-art.rf-photo img { object-position: 50% 100%; }
+/* DOT mobile: pull the tire photo with the DOT marking up onto the first screen */
+@media (max-width: 960px) {
+  main.v3.svc-accent-dot .rf-hero.dr-cover { padding-bottom: 1.2rem; }
+  main.v3.svc-accent-dot .rf-hero.dr-cover .rf-hero-grid { gap: .8rem; }
+  main.v3.svc-accent-dot .dr-hero-chips { margin-top: .8rem; }
+  main.v3.svc-accent-dot .rf-hero.dr-cover .dr-visual .rf-art.rf-photo img { aspect-ratio: 2 / 1; }
+}
+/* DOT mobile: show the tire photo with the molded DOT marking right under the buttons, chips after it */
+@media (max-width: 960px) {
+  main.v3.svc-accent-dot .rf-hero.dr-cover .rf-hero-grid > div:first-child { display: contents; }
+  main.v3.svc-accent-dot .rf-hero.dr-cover .rf-hero-grid > div:first-child > * { min-width: 0; }
+  main.v3.svc-accent-dot .rf-hero.dr-cover .dr-visual { order: 1; margin-top: .4rem; }
+  main.v3.svc-accent-dot .rf-hero.dr-cover .dr-hero-chips { order: 2; }
+  main.v3.svc-accent-dot .rf-hero.dr-cover .dr-visual .rf-art.rf-photo img { aspect-ratio: 16 / 9; }
+}
+
+/* DOT v6 (2026-12-24): native-resolution crops from tire-dot-original.jpg; no enlarged overlay */
+.pp-svc .pp-card[data-accent="dot"] .pp-photo { object-position: 50% 50%; }
+main.v3.svc-accent-dot .rf-hero.dr-cover .dr-visual .rf-art.rf-photo picture { display: block; width: 100%; }
+main.v3.svc-accent-dot .rf-hero.dr-cover .dr-visual .rf-art.rf-photo img { object-position: 50% 50%; }
+.svc-accent-dot .dr-hero-bg.dr-dot-tire::after { content: none; display: none; background: none; }
+@media (min-width: 961px) {
+  main.v3.svc-accent-dot .rf-hero.dr-cover .dr-visual { width: 340px; justify-self: end; align-self: center; }
+  .svc-accent-dot .dr-hero-bg.dr-dot-tire { background-size: 118% auto; background-position: 30% 42%; }
+}
+
+/* DOT v6: lighter shade on the right so the molded DOT in the background stays readable */
+@media (min-width: 961px) {
+  .svc-accent-dot .dr-hero-shade { background:
+    linear-gradient(90deg, rgba(5,16,44,.78) 0%, rgba(5,16,44,.62) 40%, rgba(5,16,44,.30) 58%, rgba(5,16,44,.16) 74%, rgba(5,16,44,.10) 100%),
+    linear-gradient(180deg, rgba(5,16,44,.22) 0%, rgba(5,16,44,0) 40%, rgba(5,16,44,.22) 100%); }
+}
+@media (max-width: 960px) {
+  .svc-accent-dot .dr-hero-shade { background:
+    linear-gradient(90deg, rgba(5,16,44,.58) 0%, rgba(5,16,44,.50) 55%, rgba(5,16,44,.28) 78%, rgba(5,16,44,.22) 100%),
+    linear-gradient(180deg, rgba(5,16,44,.30) 0%, rgba(5,16,44,.10) 45%, rgba(5,16,44,.22) 100%); }
+}
+
+/* DOT v7: mobile card photo is 16:9 and trims top/bottom; anchor to bottom so the molded DOT stays fully visible */
+@media (max-width: 560px) {
+  .pp-svc .pp-card[data-accent="dot"] .pp-photo { object-position: 50% 100%; }
+}
+
+/* ---------- Category composites (2026-12-24 09:33 review): show full infographic, no crop ---------- */
+.pp-svc .pp-card:not([data-accent="dot"]) .pp-photo { object-fit: contain; background: #ECF1F8; }
+main.v3 .rf-hero .rf-art.rf-photo img[src$="-hero.webp"]:not([src*="dot-hero"]) { object-fit: contain; background: #ECF1F8; }
+/* Category composites: keep hero info cards from covering the image */
+main.v3 .rf-hero .rf-side .rf-date, main.v3 .rf-hero.dr-cover .rf-side .rf-date { position: static; max-width: none; margin: .8rem 0 0; }
+.svc-accent-battery .rf-side .qr-example { position: static; flex-direction: row; align-items: center; gap: .9rem; width: auto; margin: .8rem 0 0; padding: .75rem .9rem; }
+.svc-accent-battery .rf-side .qr-example img { width: 104px; height: 104px; flex: 0 0 104px; }
+.svc-accent-battery .rf-side .qr-example-text { text-align: left; }
+
+/* ===== Hero align (2026-12-24 10:xx): desktop category labels readable + CE/FCC/EUDR dark heroes ===== */
+/* Desktop: 3 cards per row (was 4) so the in-image labels (battery bands, EUDR commodities) stay readable */
+@media (min-width: 1101px) {
+  .pp-svc { grid-template-columns: repeat(6, 1fr); }
+  .pp-svc .pp-card { grid-column: span 2; }
+  .pp-svc .pp-card:nth-child(7) { grid-column: 2 / span 2; }
+  .pp-svc .pp-card:nth-child(8) { grid-column: 4 / span 2; }
+}
+/* CE / FCC / EUDR: EUDR key-dates box sits under the image in normal flow (never over the image) */
+main.v3.svc-accent-eudr .rf-hero.dr-cover .rf-side.dr-visual { overflow: visible; background: transparent; border: 0; box-shadow: none; }
+main.v3.svc-accent-eudr .rf-hero.dr-cover .rf-side.dr-visual .rf-art.rf-photo { height: auto; border-radius: 22px; overflow: hidden; border: 1px solid rgba(255,255,255,.18); box-shadow: 0 22px 50px rgba(0,0,0,.45); }
+main.v3.svc-accent-eudr .rf-hero.dr-cover .rf-side.dr-visual .rf-date { position: static; max-width: none; margin: .8rem 0 0; }
+.svc-accent-ce .dr-hero-bg, .svc-accent-fcc .dr-hero-bg, .svc-accent-eudr .dr-hero-bg { background-size: cover; background-position: 60% 50%; }
+/* CE / FCC: let the framed image size itself (no empty panel under the image when the text column is taller) */
+main.v3.svc-accent-ce .rf-hero.dr-cover .dr-visual, main.v3.svc-accent-fcc .rf-hero.dr-cover .dr-visual, main.v3.svc-accent-eudr .rf-hero.dr-cover .rf-side.dr-visual { align-self: center; }
+
+/* ===== CE bg fix (2026-12-24 10:xx): dark CE background, larger mobile CE/FCC/EUDR images, no empty battery panel ===== */
+/* Mobile/tablet: CE, FCC, EUDR framed images use their native 5:4 ratio, so the full image fills the frame width (no 16:9 side letterbox) */
+@media (max-width: 960px) {
+  main.v3.svc-accent-ce .rf-hero.dr-cover .dr-visual .rf-art.rf-photo img,
+  main.v3.svc-accent-fcc .rf-hero.dr-cover .dr-visual .rf-art.rf-photo img,
+  main.v3.svc-accent-eudr .rf-hero.dr-cover .rf-side.dr-visual .rf-art.rf-photo img { aspect-ratio: 5 / 4; }
+}
+/* Desktop battery: the side panel used to stretch around the example-QR and key-date cards, which sit below the hero and are clipped.
+   Frame only the image; the example-QR and key-date cards now show under the image inside the hero (they were clipped before). */
+@media (min-width: 961px) {
+  main.v3.svc-accent-battery .rf-hero.dr-cover .rf-side.dr-visual { overflow: visible; background: transparent; border: 0; box-shadow: none; align-self: start; }
+  main.v3.svc-accent-battery .rf-hero.dr-cover .rf-side.dr-visual .rf-art.rf-photo { height: auto; border-radius: 22px; overflow: hidden; border: 1px solid rgba(255,255,255,.18); box-shadow: 0 22px 50px rgba(0,0,0,.45); }
+}
+
+/* Category variety (2026-12-24 14:46 review): DOT card is now a four-category composite; show it uncropped like the other cards */
+.pp-svc .pp-card[data-accent="dot"] .pp-photo { object-fit: contain; object-position: 50% 50%; background: #ECF1F8; }
+@media (max-width: 560px) { .pp-svc .pp-card[data-accent="dot"] .pp-photo { object-fit: contain; object-position: 50% 50%; background: #ECF1F8; } }
+
+
+/* ===== Category variety fix 2 (2026-12-24 15:xx) ===== */
+/* Battery page background: lighter shade so the two labeled cells in yellow holders are clearly visible; text shadows keep the white heading readable */
+.svc-accent-battery .dr-hero-shade { background:
+  linear-gradient(90deg, rgba(5,16,44,.80) 0%, rgba(5,16,44,.70) 38%, rgba(5,16,44,.30) 56%, rgba(5,16,44,.22) 100%),
+  linear-gradient(180deg, rgba(5,16,44,.30) 0%, rgba(5,16,44,0) 35%, rgba(5,16,44,.35) 100%); }
+main.v3.svc-accent-battery .rf-hero.dr-cover h1 { text-shadow: 0 2px 4px rgba(0,0,0,.6), 0 2px 18px rgba(0,0,0,.6); }
+main.v3.svc-accent-battery .rf-hero.dr-cover .rf-lead { color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.8), 0 2px 12px rgba(0,0,0,.6); }
+main.v3.svc-accent-battery .rf-hero.dr-cover .breadcrumbs, main.v3.svc-accent-battery .rf-hero.dr-cover .breadcrumbs a { color: #E3EAF8; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+main.v3.svc-accent-battery .rf-hero.dr-cover .rf-mail { text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+main.v3.svc-accent-battery .rf-hero.dr-cover .pill { background: rgba(5,16,44,.42); border-color: rgba(255,255,255,.45); }
+main.v3.svc-accent-battery .dr-hero-chips li { background: rgba(5,16,44,.42); border-color: rgba(255,255,255,.45); text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+@media (max-width: 960px) {
+  .svc-accent-battery .dr-hero-shade { background: linear-gradient(180deg, rgba(5,16,44,.62) 0%, rgba(5,16,44,.50) 40%, rgba(5,16,44,.38) 60%, rgba(5,16,44,.45) 100%); }
+  .svc-accent-battery .dr-hero-bg { background-position: 50% 60%; }
+  /* Food FDA mobile hero: use the image's native 5:4 ratio so it fills the frame width (was letterboxed inside 16:9) */
+  main.v3.svc-accent-food .rf-hero.dr-cover .dr-visual .rf-art.rf-photo img { aspect-ratio: 5 / 4; }
+  /* DOT mobile hero: new 4:3 composite with a large tire DOT tile; show it uncropped at 4:3 */
+  main.v3.svc-accent-dot .rf-hero.dr-cover .dr-visual .rf-art.rf-photo img { aspect-ratio: 4 / 3; object-fit: contain; }
+}
+/* Footer photo credits: collapsed into one short line; the full required attribution is one tap away */
+.dr-credit-box { font-size: .74rem; opacity: .8; margin: .4rem 0; }
+.dr-credit-box summary { cursor: pointer; display: inline-block; }
+.dr-credit-box .dr-credit { margin: .3rem 0 0; }
+
+/* ===== Layout unify (2026-12-24 16:54 review) ===== */
+/* Mobile: battery, laser and UFI framed images use their native 5:4 ratio, so the full image fills the frame width (was letterboxed inside 16:9) */
+@media (max-width: 960px) {
+  main.v3.svc-accent-battery .rf-hero.dr-cover .rf-side.dr-visual .rf-art.rf-photo img,
+  main.v3.svc-accent-laser .rf-hero.dr-cover .dr-visual .rf-art.rf-photo img,
+  main.v3.svc-accent-ufi .rf-hero.dr-cover .dr-visual .rf-art.rf-photo img { aspect-ratio: 5 / 4; }
+}
+
+/* ===== Layout pass 3 (2026-12-24 17:29 review) ===== */
+/* One brand treatment instead of per-service colours: card photo underline, market tags, header accent line */
+.pp-card .pp-photo, .pp-card[data-accent] .pp-photo { border-bottom: 4px solid #0B1F4D; }
+.pp-card .pp-market, .pp-card[data-accent] .pp-market { color: #0B1F4D; background: #EEF2FA; }
+.accent-bar { background: #0B1F4D; }
+/* Desktop: 9 cards in 3 + 3 + 3 (MSDS added); the old 3 + 3 + 2 centring is removed */
+@media (min-width: 1101px) {
+  .pp-svc .pp-card:nth-child(7), .pp-svc .pp-card:nth-child(8) { grid-column: span 2; }
+}
+/* Tablet (2 columns): centre the last single card */
+@media (min-width: 561px) and (max-width: 1100px) {
+  .pp-svc { grid-template-columns: repeat(2, 1fr); }
+  .pp-svc .pp-card:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - .625rem); justify-self: center; }
+}
+/* Readability: small labels and card text larger; sentence case instead of all caps */
+.pp-card .pp-market, .pp-card[data-accent] .pp-market { font-size: .9rem; text-transform: none; letter-spacing: .01em; padding: .26rem .65rem; }
+.pp-svc .pp-card h3 { font-size: 1.2rem; }
+.pp-svc .pp-card .pp-pts li { font-size: .97rem; }
+.pp-svc .pp-card .pp-date-slot { font-size: .92rem; }
+.pp-card .pp-more { font-size: .98rem; }
+.pp-head .muted.small { font-size: .98rem; }
+.brand-tag { font-size: .76rem; text-transform: none; letter-spacing: .01em; }
+.pp-hero .pill, .pill { font-size: .84rem; text-transform: none; letter-spacing: .01em; }
+.dr-kicker { font-size: .86rem; text-transform: none; letter-spacing: .01em; }
+.dr-renewal-badge { font-size: .84rem; text-transform: none; letter-spacing: .01em; }
+.dr-deadline .dr-tag { font-size: .8rem; text-transform: none; letter-spacing: .01em; }
+.site-footer h3 { font-size: 1rem; text-transform: none; letter-spacing: .01em; }
+.rf-date .rf-k, .rf-sub, .scan-route .tag, .guides-hub .gh-card .gh-svc, .svc-accent-battery .rf-side .qr-example-text strong { text-transform: none; letter-spacing: .01em; }
+.rf-date .rf-k, .scan-route .tag, .guides-hub .gh-card .gh-svc { font-size: .84rem; }
+.rf-sub { font-size: .9rem; }
+.pp-dl .small, .pp-band .pp-dl .small { font-size: .9rem; }
+.dr-lbl { font-size: .98rem; }
+@media (max-width: 560px) {
+  .pp-card .pp-market, .pp-card[data-accent] .pp-market { font-size: .86rem; }
+  .pp-svc .pp-card h3 { font-size: 1.16rem; }
+  .pp-svc .pp-card .pp-pts li { font-size: .95rem; }
+}
+/* Mobile cards: use the images' native 16:10 ratio so the composite fills the card width (16:9 letterboxed it and shrank the in-image text) */
+@media (max-width: 560px) { .pp-card .pp-ill.pp-photo, .pp-svc .pp-card[data-accent="dot"] .pp-photo { aspect-ratio: 16 / 10; } }
+/* Mobile services grid: the page-wide right gutter kept for the WhatsApp button made cards ~296px wide and the in-image text small.
+   The services section has no text beside the button, so use a narrower gutter here and keep the button clear of card text. */
+@media (max-width: 560px) { main #services .container { width: calc(100% - 1.5rem); margin-left: .75rem; margin-right: .75rem; } }
+/* DOT desktop hero: the six-category composite needs more width for its labels to stay readable (was 340px) */
+@media (min-width: 961px) { main.v3.svc-accent-dot .rf-hero.dr-cover .dr-visual { width: 470px; } }
+
+/* ===== Layout pass 4 (2026-12-24 23:24 review): leftover teal accents unified with the navy card treatment ===== */
+.pp-steps li::before { background: #0B1F4D; }
+.pp-why div { border-left-color: #0B1F4D; }
+.pp-band .pp-dl { border-top-color: #FFCC00; }
+.dr-kicker { color: #0B1F4D; }
+.pp-svc .pp-card .pp-pts li::before { background: #0B1F4D; box-shadow: 0 0 0 3px rgba(11,31,77,.12); }
+
+/* ===== Layout pass 5 (2026-12-24 23:37 review): service name is the first and strongest text on each card ===== */
+.pp-svc .pp-card h3 { order: -2; margin-top: 1rem; font-size: 1.62rem; font-weight: 800; line-height: 1.2; min-height: 2.4em; color: #0B1F4D; letter-spacing: -0.01em; }
+.pp-svc .pp-card .pp-market, .pp-svc .pp-card[data-accent] .pp-market { order: -1; margin-top: .1rem; font-size: .84rem; padding: .18rem .6rem; }
+.pp-svc .pp-card .pp-ill.pp-photo { order: 0; margin: .7rem 0 .85rem; border-top: 1px solid #E3E8F0; }
+@media (max-width: 560px) {
+  .pp-svc .pp-card h3 { font-size: 1.6rem; margin-top: .95rem; }
+  .pp-svc .pp-card .pp-market, .pp-svc .pp-card[data-accent] .pp-market { font-size: .86rem; }
+}
+
+
+/* ===== Service-name background (2026-12-25 preview): one restrained navy treatment ===== */
+.pp-svc .pp-card h3 {
+  background: #0B1F4D;
+  color: #fff;
+  margin-top: 0;
+  margin-left: 0;
+  margin-right: 0;
+  padding: .85rem 1.15rem .75rem;
+  border-radius: 17px 17px 0 0;
+  min-height: 2.4em;
+}
+.pp-svc .pp-card .pp-market,
+.pp-svc .pp-card[data-accent] .pp-market {
+  background: #D5E2F6;
+  color: #0B1F4D;
+  border: 1px solid #9BB0D4;
+  font-weight: 700;
+  margin-top: .7rem;
+  padding: .28rem .7rem;
+}
+@media (max-width: 560px) {
+  .pp-svc .pp-card h3 { padding: .8rem 1.05rem .7rem; }
+}
+
+
+/* ===== Homepage hero carousel comparison (2026-12-25, carousel-preview only) =====
+   Three official ATA laboratory photos.
+   Cycle 12s = 4s per photo. Crossfade 0.85s. Slow pan on the container stays. */
+.pp-hero.dr-hero .dr-hero-bg.dr-hero-carousel {
+  background: none;
+}
+.dr-hero-carousel .dr-hero-slide {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: 0;
+  animation-duration: 12s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: opacity;
+}
+.dr-hero-carousel .dr-hero-slide.is-1 {
+  background-image: url("../assets/photos/hero.webp");
+  background-position: 62% 50%;
+  opacity: 1;
+  animation-name: dr-hero-fade-1;
+}
+.dr-hero-carousel .dr-hero-slide.is-2 {
+  background-image: var(--dr-later-2, none);
+  background-position: 50% 48%;
+  animation-name: dr-hero-fade-2;
+}
+.dr-hero-carousel .dr-hero-slide.is-3 {
+  background-image: var(--dr-later-3, none);
+  background-position: 55% 50%;
+  animation-name: dr-hero-fade-3;
+}
+/* 4s slot = 33.333%; 0.85s fade = 7.083% of the 12s cycle */
+@keyframes dr-hero-fade-1 {
+  0%, 26.25% { opacity: 1; }
+  33.333% { opacity: 0; }
+  92.917% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes dr-hero-fade-2 {
+  0%, 26.25% { opacity: 0; }
+  33.333%, 59.583% { opacity: 1; }
+  66.667%, 100% { opacity: 0; }
+}
+@keyframes dr-hero-fade-3 {
+  0%, 59.583% { opacity: 0; }
+  66.667%, 92.917% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dr-hero-carousel .dr-hero-slide { animation: none !important; }
+  .dr-hero-carousel .dr-hero-slide.is-1 { opacity: 1; }
+  .dr-hero-carousel .dr-hero-slide.is-2,
+  .dr-hero-carousel .dr-hero-slide.is-3 { opacity: 0; }
+}
+
+/* Homepage carousel only: lighter overlay so each laboratory photo stays recognisable, with a text shadow so the white copy stays readable. */
+.pp-hero.dr-hero .dr-hero-shade {
+  background:
+    linear-gradient(90deg, rgba(5,16,44,.72) 0%, rgba(5,16,44,.56) 42%, rgba(5,16,44,.26) 72%, rgba(5,16,44,.14) 100%),
+    linear-gradient(180deg, rgba(5,16,44,.22) 0%, rgba(5,16,44,0) 40%, rgba(5,16,44,.30) 100%);
+}
+.pp-hero.dr-hero h1,
+.pp-hero.dr-hero .pp-lead,
+.pp-hero.dr-hero .pp-trust li {
+  text-shadow: 0 1px 2px rgba(5,16,44,.55), 0 0 18px rgba(5,16,44,.35);
+}
+@media (max-width: 960px) {
+  .pp-hero.dr-hero .dr-hero-shade {
+    background: linear-gradient(180deg, rgba(5,16,44,.58) 0%, rgba(5,16,44,.48) 48%, rgba(5,16,44,.40) 100%);
+  }
+}
+
+/* Carousel position marks: three dots, synced to the same 12s cycle. */
+.pp-hero.dr-hero .dr-hero-dots {
+  position: absolute;
+  z-index: 3;
+  top: 1.05rem;
+  right: 1.35rem;
+  display: flex;
+  align-items: center;
+  gap: .42rem;
+  padding: .38rem .55rem;
+  border-radius: 999px;
+  background: rgba(7, 23, 58, .55);
+  border: 1px solid rgba(255,255,255,.38);
+  pointer-events: none;
+}
+.pp-hero.dr-hero .dr-hero-dots span {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.42);
+  box-shadow: 0 0 0 1px rgba(11,31,77,.35);
+  animation-duration: 12s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.pp-hero.dr-hero .dr-hero-dots span:nth-child(1) { animation-name: dr-hero-dot-1; background: #fff; width: 18px; }
+.pp-hero.dr-hero .dr-hero-dots span:nth-child(2) { animation-name: dr-hero-dot-2; }
+.pp-hero.dr-hero .dr-hero-dots span:nth-child(3) { animation-name: dr-hero-dot-3; }
+@keyframes dr-hero-dot-1 {
+  0%, 26.25% { background: #fff; width: 18px; }
+  33.333%, 92.917% { background: rgba(255,255,255,.42); width: 8px; }
+  100% { background: #fff; width: 18px; }
+}
+@keyframes dr-hero-dot-2 {
+  0%, 26.25% { background: rgba(255,255,255,.42); width: 8px; }
+  33.333%, 59.583% { background: #fff; width: 18px; }
+  66.667%, 100% { background: rgba(255,255,255,.42); width: 8px; }
+}
+@keyframes dr-hero-dot-3 {
+  0%, 59.583% { background: rgba(255,255,255,.42); width: 8px; }
+  66.667%, 92.917% { background: #fff; width: 18px; }
+  100% { background: rgba(255,255,255,.42); width: 8px; }
+}
+@media (max-width: 560px) {
+  .pp-hero.dr-hero .dr-hero-dots { top: .7rem; right: .7rem; padding: .32rem .46rem; gap: .36rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp-hero.dr-hero .dr-hero-dots span { animation: none !important; }
+  .pp-hero.dr-hero .dr-hero-dots span:nth-child(1) { background: #fff; width: 18px; }
+  .pp-hero.dr-hero .dr-hero-dots span:nth-child(2),
+  .pp-hero.dr-hero .dr-hero-dots span:nth-child(3) { background: rgba(255,255,255,.42); width: 8px; }
+}
+
+/* Same-row title bars: border-box min-height did not include padding, so a two-line name grew taller than a one-line name. */
+@media (min-width: 561px) {
+  .pp-svc .pp-card h3 {
+    min-height: calc(2.4em + .85rem + .75rem);
+    display: flex;
+    align-items: center;
+  }
+}
+
+
+/* Mobile portrait crops the centre of the lab photo, which is mostly ceiling. Shift that slide left so benches and instruments are in view. Desktop crop stays. */
+@media (max-width: 560px) {
+  .dr-hero-carousel .dr-hero-slide.is-2 { background-position: 32% 62%; }
+}
+
+/* Narrow two-column tablets: some names wrap to three lines. Keep those title bars the same height within the row. */
+@media (min-width: 561px) and (max-width: 700px) {
+  .pp-svc .pp-card h3 {
+    min-height: calc(3.6em + .85rem + .75rem);
+  }
+}
+
+
+/* ===== Homepage carousel: visible photo motion (2026-12-25, carousel-preview only) =====
+   Anna 12:42: the background itself should visibly move, like ATIC's moving hero video.
+   The old 26s container pan (scale 1.02 -> 1.12) is switched off for the carousel.
+   Each slide now runs its own push / pull + pan across the time it is on screen,
+   and resets only while it is fully transparent. Same 12s cycle, so the fades and dots stay in sync.
+   Every keyframe keeps scale >= 1.06 and |translate| small, so the -4% bleed keeps photo edges hidden. */
+.pp-hero.dr-hero .dr-hero-bg.dr-hero-carousel { animation: none; }
+.dr-hero-carousel .dr-hero-slide {
+  animation-timing-function: linear, linear;
+  will-change: opacity, transform;
+  backface-visibility: hidden;
+}
+/* Slide 1, anechoic chamber: push in 1.06 -> 1.22 while drifting left and slightly up, 0s to 4s. */
+.dr-hero-carousel .dr-hero-slide.is-1 {
+  transform: scale(1.06) translate3d(2%, 1%, 0);
+  animation-name: dr-hero-fade-1, dr-hero-move-1;
+}
+@keyframes dr-hero-move-1 {
+  0% { transform: scale(1.06) translate3d(2%, 1%, 0); }
+  36% { transform: scale(1.22) translate3d(-2.6%, -1.2%, 0); }
+  36.01%, 100% { transform: scale(1.06) translate3d(2%, 1%, 0); }
+}
+/* Slide 2, safety lab benches: pull back 1.22 -> 1.07 while panning right, about 3.1s to 8s. */
+.dr-hero-carousel .dr-hero-slide.is-2 {
+  transform: scale(1.22) translate3d(-3%, 1.2%, 0);
+  animation-name: dr-hero-fade-2, dr-hero-move-2;
+}
+@keyframes dr-hero-move-2 {
+  0%, 24% { transform: scale(1.22) translate3d(-3%, 1.2%, 0); }
+  69% { transform: scale(1.07) translate3d(3%, -0.6%, 0); }
+  69.01%, 100% { transform: scale(1.22) translate3d(-3%, 1.2%, 0); }
+}
+/* Slide 3, magnetic-field test setup: push in 1.06 -> 1.22 while drifting right and slightly down, about 7.1s to 12s. */
+.dr-hero-carousel .dr-hero-slide.is-3 {
+  transform: scale(1.06) translate3d(-2.4%, -1%, 0);
+  animation-name: dr-hero-fade-3, dr-hero-move-3;
+}
+@keyframes dr-hero-move-3 {
+  0%, 57% { transform: scale(1.06) translate3d(-2.4%, -1%, 0); }
+  100% { transform: scale(1.22) translate3d(2.4%, 1%, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dr-hero-carousel .dr-hero-slide { animation: none !important; transform: none !important; }
+}
+
+
+/* ===== Homepage hero card: chemical hall + anechoic chamber (2026-12-25, carousel-preview only) =====
+   Anna 12:53: replace the equipment-bench card photo with the chemical laboratory hall.
+   Anna 12:52: the small card can also rotate, and the anechoic chamber looks more premium.
+   Card order starts on the chemical hall, then the anechoic chamber. The bench photo is not used here.
+   Background is now 20s / 5 slides. A 12s card cycle cannot stay clear of the background darkroom:
+   the darkroom is visible for 4.85s of every 20s, and repeats of a 12s card land every 4s around that 20s loop,
+   so some repeat always overlaps, including crossfades.
+   The card therefore uses the same 20s cycle, locked to the background.
+   Card fades: hall -> chamber 5.10s to 5.95s; chamber -> hall 17.40s to 18.25s.
+   Background darkroom is gone by 4.00s and starts returning at 19.15s. */
+.dr-brand-card .dr-card-carousel {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #d7e6f2;
+}
+.dr-brand-card .dr-card-slide {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  animation-duration: 20s;
+  animation-timing-function: linear, linear;
+  animation-iteration-count: infinite;
+  will-change: opacity, transform;
+  backface-visibility: hidden;
+}
+.dr-brand-card .dr-card-slide.is-hall {
+  background-image: url("../assets/photos/hero-card-chem-hall.webp");
+  background-position: 50% 48%;
+  opacity: 1;
+  transform: scale(1.06) translate3d(2%, 0.8%, 0);
+  animation-name: dr-card-fade-hall, dr-card-move-hall;
+}
+.dr-brand-card .dr-card-slide.is-chamber {
+  background-image: url("../assets/photos/hero.webp");
+  background-position: 62% 52%;
+  transform: scale(1.20) translate3d(-2.2%, 0.8%, 0);
+  animation-name: dr-card-fade-chamber, dr-card-move-chamber;
+}
+@keyframes dr-card-fade-hall {
+  0%, 25.5% { opacity: 1; }
+  29.75% { opacity: 0; }
+  87% { opacity: 0; }
+  91.25%, 100% { opacity: 1; }
+}
+@keyframes dr-card-fade-chamber {
+  0%, 25.5% { opacity: 0; }
+  29.75%, 87% { opacity: 1; }
+  91.25%, 100% { opacity: 0; }
+}
+/* Hall is on screen from 18.25s across the loop to 5.95s. Push in and drift left. Reset only while hidden. */
+@keyframes dr-card-move-hall {
+  0% { transform: scale(1.10) translate3d(0.4%, 0.2%, 0); }
+  29.75% { transform: scale(1.22) translate3d(-2.4%, -1%, 0); }
+  29.76%, 87% { transform: scale(1.06) translate3d(2%, 0.8%, 0); }
+  100% { transform: scale(1.10) translate3d(0.4%, 0.2%, 0); }
+}
+/* Chamber is on screen from 5.10s to 18.25s. Pull back and pan right. Reset only while hidden. */
+@keyframes dr-card-move-chamber {
+  0%, 25.5% { transform: scale(1.20) translate3d(-2.2%, 0.8%, 0); }
+  91.25% { transform: scale(1.06) translate3d(2.2%, -0.8%, 0); }
+  91.26%, 100% { transform: scale(1.20) translate3d(-2.2%, 0.8%, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dr-brand-card .dr-card-slide { animation: none !important; transform: none !important; }
+  .dr-brand-card .dr-card-slide.is-hall { opacity: 1; }
+  .dr-brand-card .dr-card-slide.is-chamber { opacity: 0; }
+}
+
+/* ===== Homepage background: add chemistry electrode photo and campus building (2026-12-25) =====
+   Five slides, 4s each, 20s cycle, 0.85s crossfade. Darkroom stays first.
+   Right card stays the chemical hall + anechoic chamber carousel.
+   Building slide is anchored to the top so the roof ATA logo and 精觅检测 stay in frame.
+   Mobile cover shows only a narrow centre strip, so that slide uses a horizontal position that keeps the roof sign. */
+.dr-hero-carousel .dr-hero-slide {
+  animation-duration: 20s;
+}
+.dr-hero-carousel .dr-hero-slide.is-4 {
+  background-image: var(--dr-later-4, none);
+  background-position: 48% 46%;
+  animation-name: dr-hero-fade-4, dr-hero-move-4;
+  transform: scale(1.06) translate3d(2%, 0.6%, 0);
+}
+.dr-hero-carousel .dr-hero-slide.is-5 {
+  background-position: 50% 0%;
+  background-repeat: no-repeat;
+  transform-origin: 50% 0%;
+  animation-name: dr-hero-fade-5, dr-hero-move-5;
+  transform: scale(1.04) translate3d(0, 0, 0);
+}
+@keyframes dr-hero-fade-1 {
+  0%, 15.75% { opacity: 1; }
+  20% { opacity: 0; }
+  95.75% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes dr-hero-fade-2 {
+  0%, 15.75% { opacity: 0; }
+  20%, 35.75% { opacity: 1; }
+  40%, 100% { opacity: 0; }
+}
+@keyframes dr-hero-fade-3 {
+  0%, 35.75% { opacity: 0; }
+  40%, 55.75% { opacity: 1; }
+  60%, 100% { opacity: 0; }
+}
+@keyframes dr-hero-fade-4 {
+  0%, 55.75% { opacity: 0; }
+  60%, 75.75% { opacity: 1; }
+  80%, 100% { opacity: 0; }
+}
+@keyframes dr-hero-fade-5 {
+  0%, 75.75% { opacity: 0; }
+  80%, 95.75% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes dr-hero-move-1 {
+  0% { transform: scale(1.06) translate3d(2%, 1%, 0); }
+  20% { transform: scale(1.22) translate3d(-2.6%, -1.2%, 0); }
+  20.01%, 100% { transform: scale(1.06) translate3d(2%, 1%, 0); }
+}
+@keyframes dr-hero-move-2 {
+  0%, 15.75% { transform: scale(1.22) translate3d(-3%, 1.2%, 0); }
+  40% { transform: scale(1.07) translate3d(3%, -0.6%, 0); }
+  40.01%, 100% { transform: scale(1.22) translate3d(-3%, 1.2%, 0); }
+}
+@keyframes dr-hero-move-3 {
+  0%, 35.75% { transform: scale(1.06) translate3d(-2.4%, -1%, 0); }
+  60% { transform: scale(1.22) translate3d(2.4%, 1%, 0); }
+  60.01%, 100% { transform: scale(1.06) translate3d(-2.4%, -1%, 0); }
+}
+@keyframes dr-hero-move-4 {
+  0%, 55.75% { transform: scale(1.06) translate3d(2%, 0.6%, 0); }
+  80% { transform: scale(1.22) translate3d(-2.4%, -0.8%, 0); }
+  80.01%, 100% { transform: scale(1.06) translate3d(2%, 0.6%, 0); }
+}
+/* Building: slow push from the top edge, almost no sideways drift, so the roof sign stays visible. */
+@keyframes dr-hero-move-5 {
+  0%, 75.75% { transform: scale(1.04) translate3d(0, 0, 0); }
+  100% { transform: scale(1.16) translate3d(0, 1.2%, 0); }
+}
+.pp-hero.dr-hero .dr-hero-dots span {
+  animation-duration: 20s;
+}
+.pp-hero.dr-hero .dr-hero-dots span:nth-child(4) { animation-name: dr-hero-dot-4; }
+.pp-hero.dr-hero .dr-hero-dots span:nth-child(5) { animation-name: dr-hero-dot-5; }
+@keyframes dr-hero-dot-1 {
+  0%, 15.75% { background: #fff; width: 18px; }
+  20%, 95.75% { background: rgba(255,255,255,.42); width: 8px; }
+  100% { background: #fff; width: 18px; }
+}
+@keyframes dr-hero-dot-2 {
+  0%, 15.75% { background: rgba(255,255,255,.42); width: 8px; }
+  20%, 35.75% { background: #fff; width: 18px; }
+  40%, 100% { background: rgba(255,255,255,.42); width: 8px; }
+}
+@keyframes dr-hero-dot-3 {
+  0%, 35.75% { background: rgba(255,255,255,.42); width: 8px; }
+  40%, 55.75% { background: #fff; width: 18px; }
+  60%, 100% { background: rgba(255,255,255,.42); width: 8px; }
+}
+@keyframes dr-hero-dot-4 {
+  0%, 55.75% { background: rgba(255,255,255,.42); width: 8px; }
+  60%, 75.75% { background: #fff; width: 18px; }
+  80%, 100% { background: rgba(255,255,255,.42); width: 8px; }
+}
+@keyframes dr-hero-dot-5 {
+  0%, 75.75% { background: rgba(255,255,255,.42); width: 8px; }
+  80%, 95.75% { background: #fff; width: 18px; }
+  100% { background: rgba(255,255,255,.42); width: 8px; }
+}
+@media (min-width: 561px) {
+  .dr-hero-carousel .dr-hero-slide.is-5 {
+    background-image: var(--dr-later-5, none);
+  }
+}
+@media (max-width: 560px) {
+  /* Mobile uses the clean campus photo at full width so the roof ATA logo and 精觅检测 stay visible.
+     Below the photo, the same image fades into the hero navy. Do not use the blurred padded composite. */
+  .dr-hero-carousel .dr-hero-slide.is-5 {
+    background-image: var(--dr-later-5, none);
+    background-size: 220% auto;
+    background-position: 30% 0%;
+    background-repeat: no-repeat;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dr-hero-carousel .dr-hero-slide { animation: none !important; transform: none !important; }
+  .dr-hero-carousel .dr-hero-slide.is-1 { opacity: 1; }
+  .dr-hero-carousel .dr-hero-slide.is-2,
+  .dr-hero-carousel .dr-hero-slide.is-3,
+  .dr-hero-carousel .dr-hero-slide.is-4,
+  .dr-hero-carousel .dr-hero-slide.is-5 { opacity: 0; }
+  .pp-hero.dr-hero .dr-hero-dots span { animation: none !important; }
+  .pp-hero.dr-hero .dr-hero-dots span:nth-child(1) { background: #fff; width: 18px; }
+  .pp-hero.dr-hero .dr-hero-dots span:nth-child(2),
+  .pp-hero.dr-hero .dr-hero-dots span:nth-child(3),
+  .pp-hero.dr-hero .dr-hero-dots span:nth-child(4),
+  .pp-hero.dr-hero .dr-hero-dots span:nth-child(5) { background: rgba(255,255,255,.42); width: 8px; }
+}
+
