@@ -868,3 +868,44 @@ main.v3.svc-accent-battery .dr-hero-chips li { background: rgba(5,16,44,.42); bo
   .pp-hero.dr-hero .dr-hero-dots span:nth-child(5) { background: rgba(255,255,255,.42); width: 8px; }
 }
 
+
+
+/* Price emphasis preview, 2027-01-01: keep prices readable without a sales banner */
+.pp-svc .pp-card .pp-price {
+  margin: .55rem 1.15rem 0;
+  padding: .38rem .7rem;
+  min-height: 0;
+  width: fit-content;
+  max-width: calc(100% - 2.3rem);
+  font-size: 1.18rem;
+  line-height: 1.25;
+  font-weight: 800;
+  color: #0B2A6B;
+  background: #EAF1FF;
+  border: 1px solid #C5D6F6;
+  border-radius: 8px;
+}
+.pp-svc .pp-card .pp-price::before { display: none; }
+.dr-hero-chips li.dr-price-chip {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0B2A6B;
+  background: #fff;
+  border-color: #fff;
+  text-shadow: none;
+  padding: .38rem .9rem;
+}
+.price-table td:last-child {
+  font-size: 1.22rem;
+  font-weight: 800;
+  color: #0B2A6B;
+  white-space: nowrap;
+}
+
+main.v3.svc-accent-dot .dr-hero-chips li.dr-price-chip,
+main.v3.svc-accent-battery .dr-hero-chips li.dr-price-chip {
+  color: #0B2A6B;
+  background: #fff;
+  border-color: #fff;
+  text-shadow: none;
+}
